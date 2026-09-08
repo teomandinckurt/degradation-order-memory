@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software or computational study, please cite it as follows."
+
+title: "Degradation-Order Memory Network"
+
+abstract: "Simulation code for the computational study of degradation-order effects on associative memory in a heterogeneous Hopfield-type network."
+
+authors:
+  - family-names: "Dinçkurt"
+    given-names: "Teoman"
+
+version: 0.1.0
+date-released: "2026-09-09"
+
+repository-code: "https://github.com/teomandincurt/degradation-order-memory"
+
+license: "MIT"
