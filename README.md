@@ -109,6 +109,4 @@ The model should not be interpreted as a quantitative reconstruction of Alzheime
 
 A final citation entry should be added here once the manuscript, author list, DOI, and repository DOI/version are finalized.
 
-## License
 
-No license is currently specified. Add an appropriate open-source license before public release if reuse is intended.
