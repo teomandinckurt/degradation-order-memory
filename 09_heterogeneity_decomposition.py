@@ -1,5 +1,5 @@
 """
-09_heterogeneity_decomposition.py
+09_heterogeneity_decomposition.py 
 ==================================
 2×2 factorial control: Does the order effect arise from
 region-size heterogeneity, connectivity heterogeneity, or their interaction?
