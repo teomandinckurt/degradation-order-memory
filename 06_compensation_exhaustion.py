@@ -81,7 +81,7 @@ for rep in range(n_rep):
     all_noisy_cues.append(cues)
 
 cmax_values=[1.0, 1.05, 1.1, 1.15, 1.2, 1.3, 1.5, 2.0, None]
-sev_values=[0.5, 0.6, 0.7, 0.8, 0.9, 0.95]
+sev_values=[0.6, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95]
 
 print("="*105)
 print("COMPENSATION EXHAUSTION: Cmax × severity grid")
