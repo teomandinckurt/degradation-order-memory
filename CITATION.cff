@@ -12,6 +12,6 @@ authors:
 version: 0.1.0
 date-released: "2026-09-09"
 
-repository-code: "https://github.com/teomandincurt/degradation-order-memory"
+repository-code: https://github.com/teomandinckurt/degradation-order-memory
 
 license: "MIT"
