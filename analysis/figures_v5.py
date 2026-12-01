@@ -255,13 +255,13 @@ def figS6_load():
             if pi == 0: hs.append(h)
             ceil = [np.mean([n[k]['nc'] for n in J[nm(K, c)]['nets']]) >= .98 for K, _ in KN]
             for (K, x), cl, yy in zip(KN, ceil, y):
-                if cl: ax.plot(x, yy, marker=DMK[k], ms=7, mfc='none', mec=C['grey'], mew=0.6, ls='none')
+                if cl: ax.plot(x, yy, marker='o', ms=8, mfc='none', mec=C['grey'], mew=0.6, ls='none')
         ax.axhline(0, color=C['grey'], lw=0.5, ls=':'); ax.set_xticks([.05, .08, .12]); ax.set_xlabel('load $K/N$')
         ax.set_title(title, pad=3)
         if pi == 0: ax.set_ylabel('net order trace')
         label(ax, 'AB'[pi])
     from matplotlib.lines import Line2D
-    ring = Line2D([], [], marker='o', ms=7, mfc='none', mec=C['grey'], mew=0.6, ls='none', label='ceiling (no-compensation recall ≥ 0.98)')
+    ring = Line2D([], [], marker='o', ms=8, mfc='none', mec=C['grey'], mew=0.6, ls='none', label='ceiling (no-compensation recall ≥ 0.98)')
     fig.legend(handles=hs + [ring], loc='outside upper center', ncol=4, fontsize=8, columnspacing=1.2, handlelength=1.4)
     save(fig, 'FigS6_load_visibility')
 
