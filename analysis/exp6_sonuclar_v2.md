@@ -142,7 +142,7 @@ Hasarlı kuralın izi de çarpanla küçülüyor, ama daha yavaş (0.017 → 0.0
 
 **Bu bölüm ön kayıtlı değil.** N4 yalnız "seçici > hasarlı" sıralamasını sınıyordu. Tavan kuralı da tam yük sorusunun önemli olduğu hücreleri (düşük yük, düşük gürültü) dışarıda bıraktı. Yani N4 düşük yükte ne olduğu hakkında bir şey söylemiyor.
 
-**Yapısal iz (denetçi, `audit_exp6_v1.py load`):** Hasarlı azalan α_k hücresinde, sıra çiftleri arasındaki en büyük göreli matris farkı $\max\lVert W_a-W_bVert_F/\lVert WVert_F$ her yükte aynı çıkıyor: K/N = 0.05, 0.08 ve 0.12'de **0.219**.
+**Yapısal iz (denetçi, `audit_exp6_v1.py load`):** Hasarlı azalan α_k hücresinde, sıra çiftleri arasındaki en büyük göreli matris farkı $\max\lVert W_a-W_b\rVert_F/\lVert W\rVert_F$ her yükte aynı çıkıyor: K/N = 0.05, 0.08 ve 0.12'de **0.219**.
 - Bu sonuç büyük ölçüde yapıdan geliyor. Çarpanlar $f_i=1+lpha d_i/s_i$ oranlara bağlı. Bu oranlar da maske istatistiğiyle belirleniyor, depolanan desenlerle değil. Bu yüzden göreli fark yükten bağımsız olmalı.
 - Yani bu, P4'ün beklenen bir sonucu; bağımsız bir bulgu değil.
 
