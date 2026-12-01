@@ -570,7 +570,7 @@ def fig4():
              ('cumulative target', 'F3a target d0.2', 'kümülatif hedef', ('S1', 0.5, 'target.2')),
              ('selective, $\\alpha$ = 1', 'F3a intact a1.0', 'seçici α=1', ('S1', 0.5, 'intact1'))]
     N29 = parse_nulls(os.path.join(SRC, 'exp5_nulls_raw.txt'))
-    fig = plt.figure(figsize=(174 * MM, 82 * MM)); gs = fig.add_gridspec(1, 3, width_ratios=[1, 1.15, 1.15])
+    fig = plt.figure(figsize=(174 * MM, 72 * MM)); gs = fig.add_gridspec(1, 3, width_ratios=[1, 1.15, 1.15])
     # a: kavram — hasarlı azalan α_k, sign, p = 0.42; 12 ağda gözlenen Δ ve null (ortalama → %95)
     ax = fig.add_subplot(gs[0]); nets = J['F3b ab0.85 e0.15']['nets']; k = 'sign0.0'
     order = np.argsort([n[k]['obs'] for n in nets])
@@ -582,7 +582,7 @@ def fig4():
     ax.plot([], [], color='#BBBBBB', lw=3, label='null: mean–95th pct.')
     ax.plot([], [], 'o', color='black', ms=3.5, label='observed > 95th')
     ax.plot([], [], 'o', color='white', mec='black', ms=3.5, mew=0.8, label='observed ≤ 95th')
-    ax.legend(loc='upper left', fontsize=8, handlelength=1.2, borderaxespad=0.1); ax.set_ylim(-0.7, 18.2)
+    ax.legend(loc='upper left', fontsize=8, handlelength=1.2, borderaxespad=0.1); ax.set_ylim(-0.7, 16.3)
     label(ax, 'A')
     # b, c: net iz, p = 0.42 (ağ başına, exp6) ve p = 0.29 (exp5 özet)
     for pi, (p, title) in enumerate([('0.42', '$p_{del}$ = 0.42 (lamina III)'), ('0.29', '$p_{del}$ = 0.29 (lamina V)')]):
