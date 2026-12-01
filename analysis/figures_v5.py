@@ -245,7 +245,7 @@ def figS1_weakening():
 def figS6_load():
     KN = [(25, .05), (40, .08), (60, .12)]
     def nm(K, c): return ({'sched': 'F3b ab0.85 e0.15', 'intact1': 'F3a intact a1.0'}[c] if K == 60 else f'S6 K{K} {c}')
-    fig, axs = plt.subplots(1, 3, figsize=(174 * MM, 58 * MM))
+    fig, axs = plt.subplots(1, 2, figsize=(174 * MM, 58 * MM))
     hs = []
     for pi, (c, title) in enumerate([('intact1', 'selective, $\\alpha$ = 1'), ('sched', 'damaged, decreasing $\\alpha_k$')]):
         ax = axs[pi]
@@ -260,19 +260,6 @@ def figS6_load():
         ax.set_title(title, pad=3)
         if pi == 0: ax.set_ylabel('net order trace')
         label(ax, 'AB'[pi])
-    ax = axs[2]
-    for k, t in DYN:
-        for K, x in KN:
-            v = net(nm(K, 'sched'), k); ncv = np.mean([n[k]['nc'] for n in J[nm(K, 'sched')]['nets']])
-            ax.errorbar(ncv, v.mean(), yerr=ci(v), color=DCOL[k], marker=DMK[k], ms=3.5, ls='none', elinewidth=0.6, capsize=0)
-            if ncv < .98:
-                off = {('hb0.2', 25): (6, 0, 'left'), ('hb0.2', 40): (7, -9, 'left'), ('hb0.2', 60): (-5, 0, 'right'),
-                       ('hb0.1', 40): (6, 0, 'left'), ('hb0.1', 60): (6, 0, 'left'), ('sign0.0', 60): (6, 0, 'left')}.get((k, K), (6, 0, 'left'))
-                ax.annotate(f'{x:.2f}', (ncv, v.mean()), xytext=off[:2], textcoords='offset points', ha=off[2], va='center', fontsize=8, color=DCOL[k])
-    ax.axhline(0, color=C['grey'], lw=0.5, ls=':'); ax.set_xlabel('recall without compensation'); ax.set_xlim(0.0, 1.05)
-    ax.set_title('damaged, decreasing $\\alpha_k$', pad=3)
-    ax.text(0.03, 0.97, 'exploratory', transform=ax.transAxes, fontsize=8, style='italic', va='top', color=C['note'])
-    label(ax, 'C')
     from matplotlib.lines import Line2D
     ring = Line2D([], [], marker='o', ms=7, mfc='none', mec=C['grey'], mew=0.6, ls='none', label='ceiling (no-compensation recall ≥ 0.98)')
     fig.legend(handles=hs + [ring], loc='outside upper center', ncol=4, fontsize=8, columnspacing=1.2, handlelength=1.4)
