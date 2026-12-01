@@ -6,7 +6,7 @@ Fig3_amount_vs_variation: değer 60/60; konum+kenar rengi 48/48; şekil+dolgu+ç
 Fig3_amount_vs_variation: 174 × 108 mm, 62 yazı öğesi, sorun: 0
 Fig4_net_trace: değer 36/36; konum+kenar rengi 36/36; şekil+dolgu+çizgi 36/36; hata çubuğu 24; başlık 2, satır etiketi 4
 Fig4_net_trace: lejant girdisi 6; çubuk/hücre 0
-Fig4_net_trace: 174 × 82 mm, 30 yazı öğesi, sorun: 0
+Fig4_net_trace: 174 × 72 mm, 30 yazı öğesi, sorun: 0
 Fig5_benefit_vs_noise: değer 6/6; konum+kenar rengi 6/6; şekil+dolgu+çizgi 6/6; hata çubuğu 6; başlık 0, satır etiketi 0
 Fig5_benefit_vs_noise: 84 × 55 mm, 16 yazı öğesi, sorun: 0
 Fig6_best_order: lejant girdisi 0; çubuk/hücre 18
