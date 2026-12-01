@@ -570,7 +570,7 @@ def fig4():
              ('cumulative target', 'F3a target d0.2', 'kümülatif hedef', ('S1', 0.5, 'target.2')),
              ('selective, $\\alpha$ = 1', 'F3a intact a1.0', 'seçici α=1', ('S1', 0.5, 'intact1'))]
     N29 = parse_nulls(os.path.join(SRC, 'exp5_nulls_raw.txt'))
-    fig = plt.figure(figsize=(174 * MM, 62 * MM)); gs = fig.add_gridspec(1, 3, width_ratios=[1, 1.15, 1.15])
+    fig = plt.figure(figsize=(174 * MM, 82 * MM)); gs = fig.add_gridspec(1, 3, width_ratios=[1, 1.15, 1.15])
     # a: kavram — hasarlı azalan α_k, sign, p = 0.42; 12 ağda gözlenen Δ ve null (ortalama → %95)
     ax = fig.add_subplot(gs[0]); nets = J['F3b ab0.85 e0.15']['nets']; k = 'sign0.0'
     order = np.argsort([n[k]['obs'] for n in nets])
