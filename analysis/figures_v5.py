@@ -253,15 +253,16 @@ def figS6_load():
             ax.errorbar([x for _, x in KN], y, yerr=e, color=DCOL[k], marker=DMK[k], mfc=mfc, ms=3.5, ls=ls, lw=1, elinewidth=0.6, capsize=0)
     ax.set_xlabel('load $K/N$'); ax.set_ylabel('net order trace'); ax.set_xticks([.05, .08, .12])
     ax.plot([], [], 'k-', label='selective, $\\alpha$ = 1'); ax.plot([], [], 'k--', mfc='white', marker='o', ms=3.5, label='damaged, decreasing $\\alpha_k$')
-    ax.legend(loc='upper left', fontsize=8)
-    ax.text(0.052, -0.014, 'ceiling', fontsize=8, color=C['note'], ha='left', va='top'); ax.set_ylim(-0.025, 0.26); label(ax, 'A')
+    ax.text(0.051, -0.008, 'ceiling', fontsize=8, color=C['note'], ha='left', va='top'); ax.set_ylim(-0.035, 0.23); label(ax, 'A')
+    rule_h = ax.get_legend_handles_labels()[0]
     ax = axs[1]
     for k, t in DYN:
         pts = sorted((np.mean([n[k]['nc'] for n in J[nm(K, 'sched')]['nets']]), net(nm(K, 'sched'), k)) for K, _ in KN)
         ax.errorbar([p[0] for p in pts], [p[1].mean() for p in pts], yerr=[ci(p[1]) for p in pts], color=DCOL[k], marker=DMK[k],
                     ms=3.5, lw=1, elinewidth=0.6, capsize=0)
     ax.axhline(0, color=C['grey'], lw=0.5, ls=':'); ax.set_xlabel('recall without compensation (overlap)')
-    ax.set_ylabel('net order trace\n(damaged, decreasing $\\alpha_k$)'); dyn_legend(ax, loc='upper right', fontsize=8)
+    ax.set_ylabel('net order trace\n(damaged, decreasing $\\alpha_k$)'); hs = [ax.errorbar([], [], yerr=[], color=DCOL[k], marker=DMK[k], ms=3.5, ls='none', label=t) for k, t in DYN]
+    fig.legend(handles=hs + rule_h, loc='outside upper center', ncol=5, fontsize=8, columnspacing=1.2, handlelength=1.6)
     ax.text(0.02, 0.97, 'exploratory', transform=ax.transAxes, fontsize=8, style='italic', va='top', color=C['note'])
     label(ax, 'B')
     save(fig, 'FigS6_load_visibility')
