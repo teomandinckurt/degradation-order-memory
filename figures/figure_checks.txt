@@ -2,23 +2,23 @@
 
 en iyi sıra sayıları: Fig6 ↔ exp5 (3 dinamik), S7 ↔ exp5 (3) ve exp6 analizi (3)
 Fig1_model: 174 × 62 mm, 26 yazı öğesi, sorun: 0
-Fig3_amount_vs_variation: 63 çizilen değer kaynakla karşılaştırıldı
+Fig3_amount_vs_variation: 60/60 kayıt anahtarıyla kaynakla eşleşti; 48 çizilen işaretçi kayıtlarla eşleşti
 Fig3_amount_vs_variation: 174 × 108 mm, 62 yazı öğesi, sorun: 0
-Fig4_net_trace: 36 çizilen değer kaynakla karşılaştırıldı
+Fig4_net_trace: 36/36 kayıt anahtarıyla kaynakla eşleşti; 36 çizilen işaretçi kayıtlarla eşleşti
 Fig4_net_trace: 174 × 62 mm, 30 yazı öğesi, sorun: 0
-Fig5_benefit_vs_noise: 6 çizilen değer kaynakla karşılaştırıldı
+Fig5_benefit_vs_noise: 6/6 kayıt anahtarıyla kaynakla eşleşti; 6 çizilen işaretçi kayıtlarla eşleşti
 Fig5_benefit_vs_noise: 84 × 55 mm, 16 yazı öğesi, sorun: 0
 Fig6_best_order: 84 × 62 mm, 37 yazı öğesi, sorun: 0
-FigS_cumulative_target: 15 çizilen değer kaynakla karşılaştırıldı
+FigS_cumulative_target: 15/15 kayıt anahtarıyla kaynakla eşleşti; 15 çizilen işaretçi kayıtlarla eşleşti
 FigS_cumulative_target: 84 × 58 mm, 17 yazı öğesi, sorun: 0
-FigS1_weakening_factor: 36 çizilen değer kaynakla karşılaştırıldı
+FigS1_weakening_factor: 72/72 kayıt anahtarıyla kaynakla eşleşti; 36 çizilen işaretçi kayıtlarla eşleşti
 FigS1_weakening_factor: 174 × 55 mm, 30 yazı öğesi, sorun: 0
-FigS2_alpha_d: 12 çizilen değer kaynakla karşılaştırıldı
+FigS2_alpha_d: 12/12 kayıt anahtarıyla kaynakla eşleşti; 12 çizilen işaretçi kayıtlarla eşleşti
 FigS2_alpha_d: 84 × 55 mm, 15 yazı öğesi, sorun: 0
-FigS6_load_visibility: 24 çizilen değer kaynakla karşılaştırıldı
+FigS6_load_visibility: 36/36 kayıt anahtarıyla kaynakla eşleşti; 18 çizilen işaretçi kayıtlarla eşleşti
 FigS6_load_visibility: 174 × 58 mm, 27 yazı öğesi, sorun: 0
-FigS7_equal_sizes: 6 çizilen değer kaynakla karşılaştırıldı
-FigS7_equal_sizes: 174 × 55 mm, 30 yazı öğesi, sorun: 0
+FigS7_equal_sizes: 6/6 kayıt anahtarıyla kaynakla eşleşti; 6 çizilen işaretçi kayıtlarla eşleşti
+FigS7_equal_sizes: 174 × 58 mm, 30 yazı öğesi, sorun: 0
 PDF fontları: aile ve gömme denetlendi
 
 SORUN SAYISI: 0
