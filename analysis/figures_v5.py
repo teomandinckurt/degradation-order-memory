@@ -243,28 +243,39 @@ def figS1_weakening():
 
 
 def figS6_load():
-    fig, axs = plt.subplots(1, 2, figsize=(174 * MM, 60 * MM))
     KN = [(25, .05), (40, .08), (60, .12)]
     def nm(K, c): return ({'sched': 'F3b ab0.85 e0.15', 'intact1': 'F3a intact a1.0'}[c] if K == 60 else f'S6 K{K} {c}')
-    ax = axs[0]
-    for k, t in DYN:
-        for c, ls, mfc in [('intact1', '-', DCOL[k]), ('sched', '--', 'white')]:
+    fig, axs = plt.subplots(1, 3, figsize=(174 * MM, 58 * MM))
+    hs = []
+    for pi, (c, title) in enumerate([('intact1', 'selective, $\\alpha$ = 1'), ('sched', 'damaged, decreasing $\\alpha_k$')]):
+        ax = axs[pi]
+        for k, t in DYN:
             y = [net(nm(K, c), k).mean() for K, _ in KN]; e = [ci(net(nm(K, c), k)) for K, _ in KN]
-            ax.errorbar([x for _, x in KN], y, yerr=e, color=DCOL[k], marker=DMK[k], mfc=mfc, ms=3.5, ls=ls, lw=1, elinewidth=0.6, capsize=0)
-    ax.set_xlabel('load $K/N$'); ax.set_ylabel('net order trace'); ax.set_xticks([.05, .08, .12])
-    ax.plot([], [], 'k-', label='selective, $\\alpha$ = 1'); ax.plot([], [], 'k--', mfc='white', marker='o', ms=3.5, label='damaged, decreasing $\\alpha_k$')
-    ax.text(0.051, -0.008, 'ceiling', fontsize=8, color=C['note'], ha='left', va='top'); ax.set_ylim(-0.035, 0.23); label(ax, 'A')
-    rule_h = ax.get_legend_handles_labels()[0]
-    ax = axs[1]
+            h = ax.errorbar([x for _, x in KN], y, yerr=e, color=DCOL[k], marker=DMK[k], ms=3.5, lw=1, elinewidth=0.6, capsize=0, label=t)
+            if pi == 0: hs.append(h)
+            ceil = [np.mean([n[k]['nc'] for n in J[nm(K, c)]['nets']]) >= .98 for K, _ in KN]
+            for (K, x), cl, yy in zip(KN, ceil, y):
+                if cl: ax.plot(x, yy, marker=DMK[k], ms=7, mfc='none', mec=C['grey'], mew=0.6, ls='none')
+        ax.axhline(0, color=C['grey'], lw=0.5, ls=':'); ax.set_xticks([.05, .08, .12]); ax.set_xlabel('load $K/N$')
+        ax.set_title(title, pad=3)
+        if pi == 0: ax.set_ylabel('net order trace')
+        label(ax, 'AB'[pi])
+    ax = axs[2]
     for k, t in DYN:
-        pts = sorted((np.mean([n[k]['nc'] for n in J[nm(K, 'sched')]['nets']]), net(nm(K, 'sched'), k)) for K, _ in KN)
-        ax.errorbar([p[0] for p in pts], [p[1].mean() for p in pts], yerr=[ci(p[1]) for p in pts], color=DCOL[k], marker=DMK[k],
-                    ms=3.5, lw=1, elinewidth=0.6, capsize=0)
-    ax.axhline(0, color=C['grey'], lw=0.5, ls=':'); ax.set_xlabel('recall without compensation (overlap)')
-    ax.set_ylabel('net order trace\n(damaged, decreasing $\\alpha_k$)'); hs = [ax.errorbar([], [], yerr=[], color=DCOL[k], marker=DMK[k], ms=3.5, ls='none', label=t) for k, t in DYN]
-    fig.legend(handles=hs + rule_h, loc='outside upper center', ncol=5, fontsize=8, columnspacing=1.2, handlelength=1.6)
-    ax.text(0.02, 0.97, 'exploratory', transform=ax.transAxes, fontsize=8, style='italic', va='top', color=C['note'])
-    label(ax, 'B')
+        for K, x in KN:
+            v = net(nm(K, 'sched'), k); ncv = np.mean([n[k]['nc'] for n in J[nm(K, 'sched')]['nets']])
+            ax.errorbar(ncv, v.mean(), yerr=ci(v), color=DCOL[k], marker=DMK[k], ms=3.5, ls='none', elinewidth=0.6, capsize=0)
+            if ncv < .98:
+                off = {('hb0.2', 25): (6, 0, 'left'), ('hb0.2', 40): (7, -9, 'left'), ('hb0.2', 60): (-5, 0, 'right'),
+                       ('hb0.1', 40): (6, 0, 'left'), ('hb0.1', 60): (6, 0, 'left'), ('sign0.0', 60): (6, 0, 'left')}.get((k, K), (6, 0, 'left'))
+                ax.annotate(f'{x:.2f}', (ncv, v.mean()), xytext=off[:2], textcoords='offset points', ha=off[2], va='center', fontsize=8, color=DCOL[k])
+    ax.axhline(0, color=C['grey'], lw=0.5, ls=':'); ax.set_xlabel('recall without compensation'); ax.set_xlim(0.0, 1.05)
+    ax.set_title('damaged, decreasing $\\alpha_k$', pad=3)
+    ax.text(0.03, 0.97, 'exploratory', transform=ax.transAxes, fontsize=8, style='italic', va='top', color=C['note'])
+    label(ax, 'C')
+    from matplotlib.lines import Line2D
+    ring = Line2D([], [], marker='o', ms=7, mfc='none', mec=C['grey'], mew=0.6, ls='none', label='ceiling (no-compensation recall ≥ 0.98)')
+    fig.legend(handles=hs + [ring], loc='outside upper center', ncol=4, fontsize=8, columnspacing=1.2, handlelength=1.4)
     save(fig, 'FigS6_load_visibility')
 
 
