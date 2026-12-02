@@ -4,28 +4,28 @@ en iyi sıra sayıları: Fig6 ↔ exp5 (3 dinamik), S7 ↔ exp5 (3) ve exp6 anal
 Fig1_model: 174 × 62 mm, 26 yazı öğesi, sorun: 0
 Fig3_amount_vs_variation: değer 60/60; konum+kenar rengi 48/48; şekil+dolgu+çizgi 48/48; hata çubuğu 48; başlık 3, satır etiketi 0
 Fig3_amount_vs_variation: 174 × 108 mm, 62 yazı öğesi, sorun: 0
-Fig4_net_trace: değer 36/36; konum+kenar rengi 36/36; şekil+dolgu+çizgi 36/36; hata çubuğu 24; başlık 2, satır etiketi 4
-Fig4_net_trace: lejant girdisi 6; çubuk/hücre 0
-Fig4_net_trace: 174 × 72 mm, 30 yazı öğesi, sorun: 0
+Fig2_net_trace: değer 36/36; konum+kenar rengi 36/36; şekil+dolgu+çizgi 36/36; hata çubuğu 24; başlık 2, satır etiketi 4
+Fig2_net_trace: lejant girdisi 6; çubuk/hücre 0
+Fig2_net_trace: 174 × 72 mm, 30 yazı öğesi, sorun: 0
 Fig5_benefit_vs_noise: değer 6/6; konum+kenar rengi 6/6; şekil+dolgu+çizgi 6/6; hata çubuğu 6; başlık 0, satır etiketi 0
 Fig5_benefit_vs_noise: 84 × 55 mm, 16 yazı öğesi, sorun: 0
-Fig6_best_order: lejant girdisi 0; çubuk/hücre 18
-Fig6_best_order: 84 × 62 mm, 37 yazı öğesi, sorun: 0
-FigS_cumulative_target: değer 15/15; konum+kenar rengi 15/15; şekil+dolgu+çizgi 15/15; hata çubuğu 15; başlık 0, satır etiketi 0
-FigS_cumulative_target: lejant girdisi 3; çubuk/hücre 0
-FigS_cumulative_target: 84 × 58 mm, 17 yazı öğesi, sorun: 0
-FigS1_weakening_factor: değer 72/72; konum+kenar rengi 36/36; şekil+dolgu+çizgi 36/36; hata çubuğu 36; başlık 3, satır etiketi 0
-FigS1_weakening_factor: lejant girdisi 3; çubuk/hücre 0
-FigS1_weakening_factor: 174 × 55 mm, 30 yazı öğesi, sorun: 0
-FigS2_alpha_d: değer 12/12; konum+kenar rengi 12/12; şekil+dolgu+çizgi 12/12; hata çubuğu 12; başlık 0, satır etiketi 0
-FigS2_alpha_d: lejant girdisi 3; çubuk/hücre 0
-FigS2_alpha_d: 84 × 55 mm, 15 yazı öğesi, sorun: 0
-FigS6_load_visibility: değer 36/36; konum+kenar rengi 18/18; şekil+dolgu+çizgi 18/18; hata çubuğu 18; başlık 2, satır etiketi 0
-FigS6_load_visibility: lejant girdisi 4; çubuk/hücre 6
-FigS6_load_visibility: 174 × 58 mm, 27 yazı öğesi, sorun: 0
-FigS7_equal_sizes: değer 6/6; konum+kenar rengi 6/6; şekil+dolgu+çizgi 6/6; hata çubuğu 6; başlık 0, satır etiketi 0
-FigS7_equal_sizes: lejant girdisi 5; çubuk/hücre 36
-FigS7_equal_sizes: 174 × 58 mm, 30 yazı öğesi, sorun: 0
+Fig4_best_order: lejant girdisi 0; çubuk/hücre 18
+Fig4_best_order: 84 × 62 mm, 37 yazı öğesi, sorun: 0
+FigS5_cumulative_target: değer 15/15; konum+kenar rengi 15/15; şekil+dolgu+çizgi 15/15; hata çubuğu 15; başlık 0, satır etiketi 0
+FigS5_cumulative_target: lejant girdisi 3; çubuk/hücre 0
+FigS5_cumulative_target: 84 × 58 mm, 17 yazı öğesi, sorun: 0
+FigS3_weakening_factor: değer 72/72; konum+kenar rengi 36/36; şekil+dolgu+çizgi 36/36; hata çubuğu 36; başlık 3, satır etiketi 0
+FigS3_weakening_factor: lejant girdisi 3; çubuk/hücre 0
+FigS3_weakening_factor: 174 × 55 mm, 30 yazı öğesi, sorun: 0
+FigS1_alpha_d: değer 12/12; konum+kenar rengi 12/12; şekil+dolgu+çizgi 12/12; hata çubuğu 12; başlık 0, satır etiketi 0
+FigS1_alpha_d: lejant girdisi 3; çubuk/hücre 0
+FigS1_alpha_d: 84 × 55 mm, 15 yazı öğesi, sorun: 0
+FigS4_load_visibility: değer 36/36; konum+kenar rengi 18/18; şekil+dolgu+çizgi 18/18; hata çubuğu 18; başlık 2, satır etiketi 0
+FigS4_load_visibility: lejant girdisi 4; çubuk/hücre 6
+FigS4_load_visibility: 174 × 58 mm, 27 yazı öğesi, sorun: 0
+FigS2_equal_sizes: değer 6/6; konum+kenar rengi 6/6; şekil+dolgu+çizgi 6/6; hata çubuğu 6; başlık 0, satır etiketi 0
+FigS2_equal_sizes: lejant girdisi 5; çubuk/hücre 36
+FigS2_equal_sizes: 174 × 58 mm, 30 yazı öğesi, sorun: 0
 PDF fontları: aile ve gömme denetlendi
 
 SORUN SAYISI: 0

@@ -1,0 +1,501 @@
+% manuscript_v4.tex — Teori (kapalı) + Model + Sonuçlar (ilk tam taslak); Giriş/Tartışma/Özet iskelet
+% Durum: Bölüm 3 (Theory) tam taslak; diğer bölümler iskelet (içerik notları %% ile).
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\graphicspath{{../figures/}}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\hp}{\odot}
+
+\title{When does the order of regional damage matter?\\
+Compensation classes that do and do not leave an order trace\\in an attractor memory network}
+\author{Teoman Din\c{c}kurt\\ Department of Mechanical Engineering, Ba\c{s}kent University, Ankara, T\"urkiye}
+\date{\todo{draft v11 --- not for circulation}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Alzheimer's disease damages brain regions in a stereotyped order. We ask whether the order in which the regions of an associative memory network are damaged leaves a trace in recall when the final damage is the same. In a three-region Hopfield network with presynaptic damage, we prove that damage alone, row-proportional compensation under sign dynamics, full restoration on a fixed set, and compensation confined to the damaged inputs with a constant strength leave no trace. Under the last rule, any order effect reduces exactly to an assignment of compensation strength to regions. We then measure the trace against a permutation null in pre-registered simulations of 12 networks under a deterministic and a stochastic dynamics. When compensation is confined to the damaged inputs and its strength declines from stage to stage, the trace is small (net $0.011$--$0.012$ in overlap; $0.01$--$0.04$ across the history-dependent rules tested). It depends on how much the strength varies between stages, not on how strong compensation is, and it is visible mainly near memory capacity (exploratory). With homogeneous coupling, large traces ($0.08$--$0.19$ at the default weakening factor) arise only when compensation rescales inputs that later stages will damage, and their consistent best order is a region-size effect. With heterogeneous coupling between regions, the raw order effect of the plausible rule is about three times larger (sign dynamics) and depends on which region receives compensation. The results map the conditions under which damage order can matter in this class of models; they do not show that it matters in the disease.
+\end{abstract}
+
+%=====================================================================
+\section{Introduction}
+\label{sec:intro}
+Alzheimer's disease damages the brain region by region, in a stereotyped sequence: neurofibrillary pathology appears first in the transentorhinal region and later in the limbic and neocortical areas \cite{Braak1991}. Data-driven studies suggest that the sequence is not the same in every patient, although their estimates depend on the method \todo{cite Venkatraghavan 2025 with this caveat}. Computational models of memory loss in neurodegeneration usually ask how \emph{much} damage a network can tolerate, and how compensation changes that tolerance \cite{Horn1993,Ruppin1995,Weber2017} \todo{verify Ruppin1995 details; the project PDF is a different paper, the 1998 review in Artif.\ Intell.\ Med.}. A different question is whether the \emph{order} in which regions are damaged matters when the final damage is the same. If it does, two patients with the same lesion map could differ in function because of the path by which they reached it.
+
+The question has a familiar form in mechanical engineering. Under linear damage accumulation (Miner's rule), the fatigue damage of a sequence of load blocks is the sum of the block damages, and the order of the blocks does not matter \cite{Miner1945}. Real materials show load-sequence effects, and these arise from the state of the material: crack-tip plasticity and residual stress make the damage of a block depend on what came before \cite{Schijve2009}. The analogous question for a neural network is which mechanisms can make the endpoint depend on the path.
+
+Damage alone cannot do so in the networks studied here, because damage operators that remove or weaken synapses commute when the damage applied at each stage is fixed in advance (Section~\ref{sec:theory}). Compensation is the obvious candidate. After synapse loss, the remaining synapses grow \cite{DeKosky1990,Scheff1990}, and homeostatic plasticity rescales synaptic strength \todo{cite Turrigiano 2008}. Models of compensation in Alzheimer's disease have used global multiplicative factors \cite{Horn1993}, local and global synaptic scaling \cite{Abuhassan2014} and additive rules \todo{cite Menezes \& Monteiro 2011}. Whether any of these leaves a trace of the damage order has not, to our knowledge, been asked.
+
+Previous computational work has examined how the amount, location, number or time course of damage interacts with compensatory plasticity \cite{Horn1993,Ruppin1995,Abuhassan2014} \todo{add Horn 1996; Menezes \& Monteiro 2011; Saeedghalati \& Abbassian 2015; Barrett et al.\ 2016; Bachmann et al.\ 2020; Sajid et al.\ 2020, 2021}, and how damage trajectories through different node sets shape network dynamics \todo{cite Alstott et al.\ 2009; Tegnitsap et al.\ 2026}. In those trajectory studies, the intermediate states differ in \emph{which} nodes are damaged, so the comparison is between sets as well as between orders. We are not aware of a study that permutes the order of regional damage at matched final damage in an associative memory network and characterises which compensation rules leave a trace of that order at the endpoint.
+
+We study this question in a three-region Hopfield network with presynaptic (column) damage, following the presynaptic damage model of \cite{Weber2017}. The contributions are:
+\begin{enumerate}
+\item A classification (Section~\ref{sec:theory}). We prove that damage alone, row-proportional compensation under sign dynamics, full restoration on a fixed set, and compensation confined to the damaged inputs with constant strength leave no order trace. Under the last rule, any order effect reduces exactly to an assignment of compensation strength to regions. We list the departures from these conditions that can produce a trace.
+\item Pre-registered simulations (Section~\ref{sec:results}) that measure the trace in the classes that can leave one, against a permutation null, under a deterministic and a stochastic dynamics.
+\item A size estimate. In the setting we consider most plausible, the trace is small ($\approx0.01$--$0.04$ in overlap), is visible mainly near memory capacity (exploratory), and, for compensation confined to the damaged inputs, is entirely an assignment effect. With homogeneous coupling, large traces arise only when compensation rescales inputs that later stages will damage; their consistent best order in our model is a region-size effect.
+\end{enumerate}
+A conditional analysis with heterogeneous inter-regional coupling (Section~\ref{sec:hetero}) shows where the larger effects reported in an earlier version of this work came from.
+
+We do not claim that the order of damage matters for memory in Alzheimer's disease. The result is a map of the conditions under which it can matter in this class of models, and an estimate of how much.
+
+%=====================================================================
+\section{Model}
+\label{sec:model}
+
+\subsection{Network}
+We use a Hopfield network of $N=500$ binary units ($\pm1$) storing $K=60$ random, unbiased patterns $\xi^\mu$ ($K/N=0.12$, close to capacity). The weights follow the Hebbian rule, $W_0=\frac1N\sum_\mu\xi^\mu\xi^{\mu\top}$, with zero diagonal. The units are divided into three regions, $R_1$, $R_2$ and $R_3$, with $75$, $175$ and $250$ units. In the main setting, the coupling is homogeneous, so the regions differ only in size (Fig.~\ref{fig:model}a). A heterogeneous coupling matrix is analysed separately in Section~\ref{sec:hetero}.
+
+\subsection{Damage}
+Damage is presynaptic and acts on the columns of a region (Definition~1). At the stage that damages region $r$, every outgoing weight of a unit in $R_r$ is multiplied by a weakening factor $w=0.5$. Each such weight is then deleted with probability $p_{\mathrm{del}}$. We use $p_{\mathrm{del}}=0.42$ (main) and $p_{\mathrm{del}}=0.29$, the synapse-loss fractions reported for layers III and V of frontal cortex at autopsy \cite{Scheff1990}. \todo{check table values ($\Delta A$) against the originals} The two components have different evidential status:
+\begin{itemize}
+\item deletion represents synapse loss and is calibrated;
+\item weakening is a proxy for focal axonal swellings. It is consistent with the reflection regime of Weber et al., in which the firing rate is halved \cite{Weber2017}, but it is not derived from swelling statistics.
+\end{itemize}
+Supplementary Figure~S1 reports the results for $w\in\{0.3,0.5,0.7,1\}$. The deletion masks are drawn once per network and repetition. All six orders use the same masks, so they reach the same final damage.
+
+\subsection{Compensation}
+After each damage stage, a compensation step rescales part of each row (Table~\ref{tab:rules}). The \emph{damaged-compartment} rule rescales the columns just damaged. It is our reference rule because it restores the lost input where it was lost. The \emph{selective} rule rescales all other columns. The \emph{uniform} rule rescales the whole row. The \emph{cumulative-target} rule drives each row towards a target norm set by the cumulative damage (Eq.~\eqref{eq:target}). The compensation strength $\alpha$ is used in four forms:
+\begin{itemize}
+\item constant, $\alpha\in\{0,0.25,0.5,0.75,1\}$;
+\item region-specific, $\alpha_r$ attached to the region;
+\item a decreasing stage schedule, $(\alpha_1,\alpha_2,\alpha_3)=(1,0.85,0.70)$, and the families $(\bar\alpha+\varepsilon,\bar\alpha,\bar\alpha-\varepsilon)$ with fixed mean $\bar\alpha$;
+\item a damage-dependent strength $\alpha(d)=\min\{1,\max[0,\,1-\kappa(d-d^*)]\}$, where $d$ is the cumulative deletion fraction. We use $d^*=0.35$ and $\kappa=8$. These values were chosen, not fitted to data; they give an effective compensation of $e=0.805$ at $p_{\mathrm{del}}=0.42$. The trace is sensitive to $d^*$ (Fig.~S1).
+\end{itemize}
+The time course of compensation after injury is not well constrained. Inflammation is reported to suppress plasticity in phases after traumatic injury \cite{Calderone2024}. We take this only as qualitative support for a strength that can change between stages, which is departure (a) in Section~\ref{sec:departures}.
+
+\subsection{Dynamics and recall}
+Recall starts from a cue that equals a stored pattern with $10\%$ of its units flipped. It runs for up to 50 synchronous updates. We use two dynamics.
+\begin{itemize}
+\item \emph{Sign dynamics}: $s_i\leftarrow\operatorname{sign}\big((Ws)_i\big)$, with ties ($|(Ws)_i|\le10^{-12}\lVert W_{i\cdot}\rVert_1$) set to $+1$.
+\item \emph{Synchronous heat-bath dynamics}: $s_i=+1$ with probability $\big[1+\exp(-2(Ws)_i/T)\big]^{-1}$. The temperature is fixed by the undamaged network, $T=\mathrm{TF}\times\operatorname{median}|W_0\,s^{\mathrm{cue}}|$, with $\mathrm{TF}\in\{0.1,0.2\}$ in the main analyses. The random seeds are the same for all orders.
+\end{itemize}
+Sign dynamics is the limit in which row-proportional changes of gain are invisible (P2). It is therefore blind to the gain that compensation restores. Heat-bath dynamics at a fixed $T$ can see that gain. We treat the two with equal weight. Recall quality is the overlap $m=\frac1N\sum_i\xi^\mu_i s_i$, averaged over the $K$ patterns. In the undamaged network, $m=0.989$ (sign), $0.972$ (TF $=0.1$) and $0.925$ (TF $=0.2$).
+
+\subsection{Order effect, null and statistics}
+For each network, the six orders are applied in 10 repetitions; each repetition has its own masks and cues. Let $\bar m_\pi$ be the mean overlap of order $\pi$ over the repetitions. The \emph{order effect} is $\Delta=\max_\pi\bar m_\pi-\min_\pi\bar m_\pi$. Because $\Delta$ is positive even without a true effect, we compare it with a permutation null: within each repetition, the six order labels are shuffled, with 500 permutations per network. The \emph{net order trace} is $\Delta$ minus the mean of this null (Fig.~\ref{fig:net}a). All error bars are 95\% confidence intervals across the 12 networks, from the $t$ distribution with 11 degrees of freedom.
+
+\subsection{Pre-registration and types of result}
+The model was frozen, and two sets of predictions were committed and pushed to a public repository before the corresponding simulations were run:
+\begin{itemize}
+\item main table: commit \texttt{6993c78}, pushed 2026-11-28 18:29:04 UTC;
+\item parameter sweeps: commit \texttt{6d1a70e}, pushed 2026-11-29 13:39:35 UTC.
+\end{itemize}
+Push times are taken from the GitHub activity log. That the runs started after the pushes is the author's statement. Throughout, each result is labelled by type:
+\begin{itemize}
+\item \emph{analytic check}: an exact consequence of Section~\ref{sec:theory}, verified at machine precision;
+\item \emph{code consistency} or \emph{replication};
+\item \emph{pre-registered prediction};
+\item \emph{exploratory}.
+\end{itemize}
+
+%=====================================================================
+\section{Theory: which compensation classes leave an order trace}
+\label{sec:theory}
+
+\subsection{Setting}
+
+Let $W\in\mathbb{R}^{N\times N}$ be the weight matrix, with $W_{ij}$ the weight from presynaptic unit $j$ to postsynaptic unit $i$. The units are partitioned into regions $R_1,R_2,R_3$. A damage history is an order $\pi$ (a permutation of $\{1,2,3\}$): at stage $k=1,2,3$ region $r=\pi(k)$ is damaged and, immediately afterwards, compensation is applied.
+
+\begin{definition}[Column damage operator]
+For each region $r$ let $M^{(r)}\in\mathbb{R}^{N\times N}$ be a mask with entries $M^{(r)}_{ij}=w\,b^{(r)}_{ij}$ for $j\in R_r$ and $M^{(r)}_{ij}=1$ otherwise, where $w\in(0,1]$ is the weakening factor and $b^{(r)}_{ij}\in\{0,1\}$ are deletion indicators ($b^{(r)}_{ij}=0$ with probability $p_{\mathrm{del}}$). The damage operator is the Hadamard product
+\begin{equation}
+D_r(W)=W\hp M^{(r)} .
+\end{equation}
+\end{definition}
+
+\noindent Two features are essential below: $D_r$ acts only on the columns $R_r$ (presynaptic damage), and the masks $M^{(r)}$ are drawn once per realisation, independently of the order in which they are applied (common random numbers). The second is a design choice of the comparison, not a biological claim: it ensures that all six orders reach the same final damage.
+
+\begin{definition}[Multiplicative compensation on a column set]
+A compensation step with scaling set $S$ and row factors $f\in\mathbb{R}^N_{>0}$ is
+\begin{equation}
+C_{S,f}(W)_{ij}=\begin{cases} f_i\,W_{ij}, & j\in S,\\ W_{ij}, & j\notin S.\end{cases}
+\end{equation}
+\end{definition}
+
+\noindent The rules studied numerically are instances with different $S$ and $f$ (Table~\ref{tab:rules}). For stage $k$ with damaged region $r$, write $W^{\mathrm{pre}}$ and $W^{\mathrm{post}}=D_r(W^{\mathrm{pre}})$, the row loss $d_i=\lVert W^{\mathrm{pre}}_{i\cdot}\rVert_1-\lVert W^{\mathrm{post}}_{i\cdot}\rVert_1$, and $s_i=\sum_{j\in S}|W^{\mathrm{post}}_{ij}|$. The fractional rules use
+\begin{equation}
+f_i=1+\alpha_k\,\frac{d_i}{s_i}\qquad(f_i=1\ \text{if}\ d_i=0\ \text{or}\ s_i=0),
+\label{eq:f}
+\end{equation}
+which restores the fraction $\alpha_k$ of the row's $L^1$ loss within the set $S$.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{@{}p{2.4cm}p{2.6cm}p{2.4cm}p{3.0cm}p{4.2cm}@{}}
+\hline
+Rule & Scaling set at the stage damaging $r$ & Factor & Strengths $\alpha$ used & Biological reading \\
+\hline
+damaged-compartment & $S=R_r$ & Eq.~\eqref{eq:f} & constant; $\alpha_r$; decreasing $(1,0.85,0.70)$ and families; $\alpha(d)$ & surviving synapses of the damaged inputs enlarge (reference rule) \\
+selective & all columns except $R_r$, incl.\ previously damaged regions & Eq.~\eqref{eq:f} & constant & intact inputs strengthen; weak support in AD; theoretical counterexample \\
+uniform & all columns & Eq.~\eqref{eq:f} & constant $0.5$, $1$; decreasing & global homeostatic scaling of the whole row \\
+cumulative target & $S=R_r$ & $f_i=\max\!\big(1,(T_i-o_i)/s_i\big)$, Eq.~\eqref{eq:target} & own $\alpha(d)$, $d^*=0.20$ & row returns towards a set point that declines with cumulative damage \\
+\hline
+\end{tabular}
+\caption{Compensation rules as instances of $C_{S,f}$, the strengths with which each was simulated, and the biological process each is meant to stand for. Synapse counts in tissue do not identify the source of a synapse, so these data do not distinguish the first three readings.}
+\label{tab:rules}
+\end{table}
+
+\noindent For the cumulative-target rule, the target is $T_i=L_{0,i}-(1-\alpha)\,(L_{0,i}-L_{\mathrm{nc},i})$. Here $L_{0,i}=\lVert (W_0)_{i\cdot}\rVert_1$, $L_{\mathrm{nc},i}$ is the row norm after the damage done so far without compensation, $\alpha=1-\kappa(d-d^*)$ is computed from the cumulative damage $d$ with its own parameters, $d^*=0.20$ and $\kappa=(1-0.74)/(0.42-0.20)\approx1.18$, chosen so that $\alpha=0.74$ at $d=0.42$; the measured effective compensation is $e=0.739$. The anchor is a tissue-level effective compensation, $\alpha_{\mathrm{eff}}=(d+\Delta A)/d$, where $d$ is the fraction of synapses lost and $\Delta A$ the relative change in total synaptic contact area. For layer III at autopsy, $d=0.42$ and $\Delta A\approx-0.11$ \cite{Scheff1990} give $\alpha_{\mathrm{eff}}\approx0.74$; the value $\Delta A=-0.123$ reported by \cite{DeKosky1990} gives $\approx0.71$. The same formula gives $\approx1.07$ for layer V at autopsy ($d=0.29$, $\Delta A\approx+0.02$) and $\approx1.14$ for layer III in biopsies ($d=0.35$, $\Delta A\approx+0.05$). This mapping assumes that total contact area measures the summed synaptic strength (the row $L^1$ norm), and the data are cross-sectional. The tissue-level $\alpha_{\mathrm{eff}}$ is also not the same quantity as the per-stage $\alpha$ of the model. The anchor is therefore a rough calibration: between $0.71$ and $0.74$, depending on the source. This calibration is separate from the $\alpha(d)$ schedule of the damaged-compartment rule. Finally,
+\begin{equation}
+o_i=\sum_{j\notin R_r}|W^{\mathrm{post}}_{ij}|
+\label{eq:target}
+\end{equation}
+is the current, already compensated norm of the other blocks of the row.
+
+\noindent We say that a protocol leaves \emph{no order trace} if the final weight matrix is the same for all six orders. Because the retrieval dynamics and the cue and noise seeds are identical across orders, identical final matrices imply identical recall for every order; that is, the order effect $\Delta$ is exactly zero under any dynamics.
+
+\subsection{Damage alone commutes}
+
+\begin{proposition}[P1]
+Without compensation, the final matrix is $W_0\hp M^{(1)}\hp M^{(2)}\hp M^{(3)}$ for every order.
+\end{proposition}
+\begin{proof}
+$D_s(D_r(W))=W\hp M^{(r)}\hp M^{(s)}$, and the Hadamard product is commutative and associative.
+\end{proof}
+
+\noindent P1 holds for any masks that are fixed in advance. It fails if the damage applied at a stage depends on the current state of $W$ (for instance, deletion of the currently weakest synapses); this is departure (d) in Section~\ref{sec:departures}.
+
+\subsection{Row-proportional compensation is invisible to sign dynamics}
+
+\begin{proposition}[P2]
+Suppose every compensation step uses $S=\{1,\dots,N\}$ (uniform rule) with arbitrary positive factors and an arbitrary schedule $\alpha_k$. Then the final matrix has the form $\operatorname{diag}(g^{\pi})\,(W_0\hp M)$, where $M=M^{(1)}\hp M^{(2)}\hp M^{(3)}$ and the positive vector $g^{\pi}$ may depend on the order. Under zero-threshold sign dynamics, recall is identical for all orders.
+\end{proposition}
+\begin{proof}
+Row scaling commutes with a Hadamard mask: $\operatorname{diag}(f)(W\hp M)=(\operatorname{diag}(f)W)\hp M$. Collecting all factors gives the stated form. For any state $x$, $\operatorname{sign}\big((\operatorname{diag}(g)Ax)_i\big)=\operatorname{sign}\big((Ax)_i\big)$ because $g_i>0$. Ties occur at the same states, and the tie tolerance used in simulation, $10^{-12}\lVert W_{i\cdot}\rVert_1$, scales with $g_i$ as well. Hence every trajectory is identical.
+\end{proof}
+
+\begin{remark}
+P2 does not extend to heat-bath dynamics at a fixed temperature $T$: the row factor $g_i$ changes the effective temperature $T/g_i$ of unit $i$. Under heat-bath dynamics a uniform-rule trace is therefore possible, but only when $g^{\pi}$ actually depends on the order. Corollary~\ref{cor:uniform} shows that it does not for $\alpha=1$; traces are expected for $\alpha<1$ or a stage-dependent $\alpha_k$ (Section~\ref{sec:results}).
+\end{remark}
+
+\subsection{Full restoration on a fixed set is a state function}
+
+\begin{proposition}[P3]
+Suppose that every compensation step is multiplicative on a scaling set $S_i$ that is the same at every stage (it may differ between rows), and that after the last stage the row norm equals a target that depends only on the final damage: $\lVert W_{i\cdot}\rVert_1=T_i(M)$. Then the final matrix is order-independent, provided the scaled part is non-empty after damage ($\sum_{j\in S_i}|(W_0\hp M)_{ij}|>0$). Full restoration, $T_i(M)=\lVert (W_0)_{i\cdot}\rVert_1$, is a special case.
+\end{proposition}
+\begin{proof}
+Entries outside $S_i$ are only ever multiplied by mask entries, so at the end they equal $(W_0\hp M)_{ij}$. Entries inside $S_i$ are multiplied by mask entries and by a cumulative factor $G_i$ that is common to the row, so at the end they equal $G_i\,(W_0\hp M)_{ij}$. The restoration condition gives a linear equation for $G_i$,
+\[
+\sum_{j\notin S_i}|(W_0\hp M)_{ij}|+G_i\sum_{j\in S_i}|(W_0\hp M)_{ij}|=\lVert (W_0)_{i\cdot}\rVert_1 ,
+\]
+with $\lVert (W_0)_{i\cdot}\rVert_1$ replaced by $T_i(M)$ in general. It has a unique solution that does not depend on the order. Only the condition after the last stage is used.
+\end{proof}
+
+\begin{corollary}[Uniform rule with full restoration]
+\label{cor:uniform}
+The uniform rule with $\alpha_k\equiv1$ leaves no order trace under any dynamics, heat-bath included.
+\end{corollary}
+\begin{proof}
+Its scaling set is the whole row at every stage, and $\alpha=1$ restores each row to its pre-stage norm. By induction, the final row norm is $\lVert (W_0)_{i\cdot}\rVert_1$, and P3 applies. Identical matrices give identical recall for any dynamics.
+\end{proof}
+\noindent Numerical check (script in the repository): over 12 networks $\times$ 10 repetitions, the six final matrices agree to $9.5\times10^{-15}$, relative to $\max|W_0|$. For $\alpha=0.5$ the difference is $4.5\times10^{-2}$. Because all orders then share the same matrix and the same dynamics seeds, $\Delta=0$ under every dynamics follows directly. We report this as an analytic check, not as a separate empirical prediction.
+
+\begin{remark}[State functions]
+P3 is an instance of a more general observation. If the compensated matrix at the end is a function of the final damage $M$ alone, then there is nothing for the order to act on. An example is compensation that is recomputed each time from the uncompensated damaged matrix $W_0\odot M$, as in a Horn-type rule $c(d)$. ``Memoryless'' must be understood in this sense. A rule that looks only at the \emph{current} matrix is not enough: the current matrix carries the earlier compensations. The uniform rule with $\alpha=0.5$ is such a rule, and it leaves a trace (above).
+\end{remark}
+
+\subsection{Disjoint supports: the damaged-compartment rule}
+
+\begin{proposition}[P4]
+For the column damage operator and the damaged-compartment rule ($S=R_{\pi(k)}$ at stage $k$, factors from Eq.~\eqref{eq:f}), the final column block $W_{\cdot,R_r}$ depends only on $W_0$, $M^{(r)}$ and the value of $\alpha$ used at the stage at which $r$ is damaged. In particular, if $\alpha_k\equiv\alpha$ is the same at every stage, the final matrix is order-independent.
+\end{proposition}
+\begin{proof}
+At the stage that damages $r$, both damage and compensation modify only columns in $R_r$. Hence the block $W_{\cdot,R_r}$ is untouched before that stage and untouched after it, so it equals $(W_0)_{\cdot,R_r}$ when the stage begins, whatever the order. During the stage, $W^{\mathrm{post}}_{\cdot,R_r}=(W_0)_{\cdot,R_r}\hp M^{(r)}_{\cdot,R_r}$. The row loss satisfies $d_i=\sum_{j\in R_r}\big(|W^{\mathrm{pre}}_{ij}|-|W^{\mathrm{post}}_{ij}|\big)$, because the other columns do not change, and $s_i=\sum_{j\in R_r}|W^{\mathrm{post}}_{ij}|$. Both are functions of $(W_0)_{\cdot,R_r}$ and $M^{(r)}$ only. Therefore $f_i$ depends only on these and on $\alpha$ at that stage, and the final block is $\operatorname{diag}(f)\big((W_0)_{\cdot,R_r}\hp M^{(r)}_{\cdot,R_r}\big)$.
+\end{proof}
+
+\begin{corollary}[Order effect equals assignment effect]
+\label{cor:assign}
+Under the hypotheses of P4, let the strength used at the stage that damages region $r$ be any scalar $\alpha_{(r)}$. It may be computed from the history, for example from the cumulative damage as in $\alpha(d)$. Then the final matrix is determined by the vector $(\alpha_{(1)},\alpha_{(2)},\alpha_{(3)})$ of strengths that the regions received. Consequently:
+(i) a region-specific schedule ($\alpha$ attached to the region rather than to the stage) leaves no order trace;
+(ii) for a fixed stage schedule $(\alpha_1,\alpha_2,\alpha_3)$, the order effect is exactly the spread of recall over the six assignments of $\{\alpha_1,\alpha_2,\alpha_3\}$ to regions;
+(iii) for a history-dependent strength such as $\alpha(d)$, the vectors reached by the six orders need not be permutations of one triple. Several orders can share a vector: in one network, $R_1\!\to\!R_2\!\to\!R_3$ and $R_2\!\to\!R_1\!\to\!R_3$ give the same matrix. The order effect is then the spread over the vectors actually reached.
+\end{corollary}
+
+\begin{corollary}[Delayed compensation]
+\label{cor:delay}
+Under the hypotheses of P4, suppose the compensation of stage $k$ is applied after the damage of later stages, with $d_i$ and $s_i$ computed from, and stored at, stage $k$'s own pre- and post-damage matrices, and with $\alpha$ indexed by the stage. Then the final matrix is identical to the undelayed one.
+\end{corollary}
+\begin{proof}
+The factor for region $r$ is fixed when stage $k$ is completed. It multiplies only the block $R_r$, which no other stage modifies. Multiplications of disjoint column blocks commute.
+\end{proof}
+
+\begin{remark}
+(i) If a stage's compensation is instead split into several partial steps (``stacking''), the factor for each block is a product of partial factors and differs from the single-step factor. Each block still depends only on its own data, so the result remains order-independent, but it is a different matrix.
+(ii) The delay result does not extend to rules whose scaling set includes columns of other regions. Under the selective rule, a delayed step also rescales columns that have been damaged in the meantime, and a trace can change (Section~\ref{sec:results}, S5).
+(iii) The cumulative-target rule falls outside P4 through departure (e) below: its factor depends on the current, already compensated norm $o_i$ of the other blocks, and on clipping at $f\ge1$. Its strength $\alpha$ is also computed per row, from that row's cumulative deletion fraction. We have not shown a reduction to an assignment for this rule.
+\end{remark}
+
+\begin{remark}[Scale invariance]
+Equation~\eqref{eq:f} depends on $W$ only through the ratio $d_i/s_i$ of $L^1$ sums within one row. It is therefore invariant under a global rescaling $W_0\to cW_0$. The ratio is a mask statistic weighted by the distribution of $|W_0|$. Its expectation does not depend on the load, and its fluctuations are small. Accordingly, the relative difference between the final matrices of two orders, $\lVert W^{\pi}-W^{\pi'}\rVert_F/\lVert W\rVert_F$, is approximately load-independent: numerically it is $0.219$ at all three loads $K/N\in\{0.05,0.08,0.12\}$. A load dependence of the \emph{recall} trace therefore reflects how strongly the same relative weight difference affects recall at different loads (Section~\ref{sec:results}).
+\end{remark}
+
+\subsection{Departures that can produce an order trace}
+\label{sec:departures}
+
+Propositions P1--P4 give sufficient conditions for the absence of an order trace within the class of fixed-mask damage and multiplicative column-set compensation. Reading their hypotheses in reverse gives the following departures, under which a trace becomes possible. We have not proved that the list is exhaustive.
+\begin{enumerate}
+\item[(a)] \emph{Stage-dependent strength} in the P4 class: $\alpha$ differs between stages, as a fixed schedule or as a function of the history. By Corollary~\ref{cor:assign}, the trace is then exactly an assignment effect.
+\item[(b1)] \emph{Stage-specific scaling sets (violation of the fixed-set hypothesis of P3)}: the set changes from stage to stage and contains columns that are damaged at other stages. The selective rule ($S=\{1,\dots,N\}\setminus R_r$) is the example, including with $\alpha=1$.
+\item[(b2)] \emph{Fixed set, path-dependent final norm (violation of the target hypothesis of P3)}: the set is fixed, but the final row norm is not a function of the final damage alone. The uniform rule with $\alpha<1$ or with a stage-dependent $\alpha_k$ is the example.
+\item[(c)] \emph{Non-multiplicative updates}: additive compensation does not commute with the Hadamard masks.
+\item[(d)] \emph{State-dependent damage}: the mask at a stage depends on the current weights, which breaks P1.
+\item[(e)] \emph{Factors that depend on the current state of other blocks}: the scaling set is the damaged block, but the factor is computed from the already compensated other blocks. An example is the cumulative-target rule, through $o_i$ in Eq.~\eqref{eq:target}; its clipping at $f\ge1$ adds a further state dependence. This violates the step ``$f_i$ depends only on the own block'' in the proof of P4.
+\end{enumerate}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}p{5.2cm}p{6.0cm}p{3.2cm}@{}}
+\hline
+Cell (numerical results) & Trace & Departure \\
+\hline
+damaged, constant $\alpha$ & exactly 0 & none (P4) \\
+damaged, region-specific $\alpha_r$ & exactly 0 & none (Cor.~\ref{cor:assign}\,(i)) \\
+uniform, sign dynamics & exactly 0 & none (P2) \\
+uniform, $\alpha=1$ & exactly 0 (matrix level) & none (Cor.~\ref{cor:uniform}) \\
+damaged, decreasing $\alpha_k$ & $0.011$--$0.012$ & (a) \\
+damaged, $\alpha(d)$ & $0.028$--$0.038$ ($d^*=0.35$); $0.035$--$0.083$ over $d^*$ (sign) & (a), history-dependent \\
+uniform, heat-bath & $0.0005$--$0.006$ ($\alpha=0.5$); $0.005$--$0.020$ (decreasing) & (b2) \\
+selective, $\alpha=1$ & $0.078$--$0.178$ & (b1) \\
+cumulative target & $0.015$--$0.022$ & (e) \\
+\hline
+\end{tabular}
+\caption{Each trace observed in the simulations assigned to one departure. Net order trace at $p_{\mathrm{del}}=0.42$ and $w=0.5$, range over the three dynamics, unless stated; uniform rule: both values of $p_{\mathrm{del}}$, heat-bath only.}
+\label{tab:departures}
+\end{table}
+In addition, row-proportional compensation (P2) leaves no trace under sign dynamics but can leave one under heat-bath dynamics. Whether a trace is visible therefore also depends on the dynamics.
+
+\paragraph{Relation to fatigue.}
+P1 is the analogue of linear (Miner-type) damage accumulation, under which the sequence of loads does not matter. In fatigue, sequence effects arise from state-dependent damage and from load-history effects. Here they arise from compensation with memory of the path. We state this as a parallel in the structure of the question and of its answer, not as a formal equivalence \cite{Miner1945,Schijve2009}.
+
+%=====================================================================
+\section{Results}
+\label{sec:results}
+
+\subsection{Classes without a trace: analytic checks}
+Every class for which Section~\ref{sec:theory} predicts no trace gave $\Delta=0$ exactly (analytic checks). In the main table (pre-registered as T1 and T2):
+\begin{itemize}
+\item the damaged-compartment rule with constant $\alpha\in\{0.5,1\}$ and with region-specific $\alpha_r$ gave $\Delta=0$ under all three dynamics (the uncompensated case, $\alpha=0$, has $\Delta=0$ by P1);
+\item the uniform rule gave $\Delta=0$ under sign dynamics, both for $\alpha=0.5$ and for the decreasing schedule.
+\end{itemize}
+In the parameter sweeps, the six final matrices agreed to within $2.5\times10^{-16}$ (pre-registered as D1):
+\begin{itemize}
+\item the damaged-compartment rule with constant $\alpha$, for every $\alpha$, weakening factor and load (30 configurations);
+\item the selective rule with $\alpha=0$;
+\item the variation families at $\varepsilon=0$.
+\end{itemize}
+Delayed compensation (Corollary~\ref{cor:delay}) reproduced the undelayed matrices to within $2.5\times10^{-16}$, for constant $\alpha$ and for the decreasing schedule. The uniform rule with $\alpha=1$ (Corollary~\ref{cor:uniform}) gave identical matrices to within $9.5\times10^{-15}$; with $\alpha=0.5$ they differed by $4.5\times10^{-2}$. Under heterogeneous coupling, recall under heat-bath dynamics with uniform $\alpha=1$ also gave $\Delta=0$ exactly (Section~\ref{sec:hetero}). These checks test the code against the propositions; they are not empirical predictions.
+
+\subsection{Size of the trace in the plausible setting}
+\label{sec:size}
+Figure~\ref{fig:net} shows the net order trace for the four rules that can leave one. In the main setting ($p_{\mathrm{del}}=0.42$, $K/N=0.12$), the damaged-compartment rule with the decreasing schedule leaves a net trace of $0.012\pm0.008$ (sign), $0.011\pm0.006$ (TF $=0.1$) and $0.011\pm0.006$ (TF $=0.2$). The trace exceeds the 95th percentile of its permutation null in 8, 6 and 9 of the 12 networks, respectively. These net values were computed post hoc on the main-table data. The same schedule is the point $\bar\alpha=0.85$, $\varepsilon=0.15$ of the pre-registered variation sweep, which gives the same values (Fig.~\ref{fig:amount}d--f). For comparison, the other rules:
+\begin{itemize}
+\item $\alpha(d)$: $0.028$--$0.038$; this value depends on $d^*$ (below).
+\item cumulative target: $0.015$--$0.022$.
+\item selective rule: $0.078$--$0.178$; it exceeds the null in all 12 networks under every dynamics.
+\end{itemize}
+At $p_{\mathrm{del}}=0.29$ (Fig.~\ref{fig:net}c) the picture is the same:
+\begin{itemize}
+\item damaged rule: $0.010$--$0.021$;
+\item selective rule: $0.160$--$0.190$;
+\item $\alpha(d)$: exactly $0$, because the cumulative damage never reaches $d^*=0.35$ and $\alpha$ stays at 1.
+\end{itemize}
+The pre-registered criterion for the decreasing schedule, $0.01\le\Delta\le0.06$ on the raw order effect, was met ($\Delta=0.032\pm0.010$, sign). The permutation null was added after an audit of the main table showed that about 60\% of this raw value is a noise floor. In the later sweeps, the net trace was the pre-registered quantity.
+
+These magnitudes are measured near capacity ($K/N=0.12$). Their dependence on load is reported in Section~\ref{sec:robust}.
+
+\subsection{Amount versus variation of compensation}
+Figure~\ref{fig:amount} answers the question of how the trace depends on the strength of compensation. For the damaged-compartment rule, the amount does not matter: at every constant $\alpha$, and therefore at every effective compensation $e$, the trace is exactly zero (dashed line; analytic, P4). What creates a trace in this class is the \emph{variation} of $\alpha$ between stages. With the mean held fixed, the trace grows monotonically with the stage-to-stage variation $\varepsilon$ (Fig.~\ref{fig:amount}d--f; pre-registered N1: Spearman $\rho=1$ in all 6 family $\times$ dynamics combinations).
+\begin{itemize}
+\item $\bar\alpha=0.70$, $\varepsilon$ from $0$ to $0.30$: the net trace rises from $0$ to $0.041$ (sign), $0.037$ (TF $=0.1$) and $0.030$ (TF $=0.2$).
+\item $\bar\alpha=0.85$, $\varepsilon$ up to $0.15$: the values lie close to those of the other family at equal $\varepsilon$; at $\varepsilon=0.15$, $0.012$ ($\bar\alpha=0.85$) versus $0.014$ ($\bar\alpha=0.70$) under sign dynamics (exploratory; the two families were not compared statistically).
+\end{itemize}
+The selective rule behaves differently: its trace grows with the amount of compensation (Fig.~\ref{fig:amount}a--c; pre-registered N2, $\rho=1$ under all dynamics). It rises from $0$ at $\alpha=0$ to $0.178$, $0.129$ and $0.078$ at $\alpha=1$.
+
+\subsection{Which order is best, and why (exploratory)}
+By Corollary~\ref{cor:assign}, under the damaged-compartment rule the best order is the best assignment of $(1,0.85,0.70)$ to regions. Under sign dynamics, the best orders were $R_2\!\to\!R_3\!\to\!R_1$ (6 networks) and $R_1\!\to\!R_3\!\to\!R_2$ (5 networks) (Fig.~\ref{fig:best}). In both, $R_3$ is damaged second and receives $\alpha=0.85$; this happened in 11 of 12 networks ($P\approx5\times10^{-5}$ under equal probabilities). The matching assignments, $(0.70,1,0.85)$ and $(1,0.70,0.85)$, were the two least harmful in the pre-registered assignment test (T3a). This agreement is an identity, not an independent confirmation. Why $R_3$ benefits from the middle strength is not explained. The pattern differs between dynamics (Fig.~\ref{fig:best}). The pre-registered criterion that no single order would dominate (most frequent best order in at most 6 of 12 networks, T3c) was met at its bound. The threshold was lax, however, and the structure above shows that the best order is not random.
+
+\subsection{The large trace of the selective rule comes from region size}
+Under the selective rule with unequal regions, the best order was $R_3\!\to\!R_2\!\to\!R_1$ in all 12 networks under every dynamics (replication T5; Fig.~S2a). With equal regions (167, 167, 166 units), no order was best in more than 4 of 12 networks (pre-registered N5; chance level for $\ge7$ of 12 is $\approx0.008$). The consistent order of the selective rule is therefore a region-size effect. A smaller, network-specific trace remains: $0.018$--$0.028$, above the null in 8--9 of 12 networks (Fig.~S2b). This is expected, because the selective rule rescales columns that later stages will damage, departure (b1).
+
+\subsection{Dynamics and the benefit of compensation}
+Compensation restores row gain, and only heat-bath dynamics can see gain (P2). Under sign dynamics, compensation with $\alpha=1$ slightly reduces recall: by $-0.009\pm0.006$ relative to no compensation, positive in only 2 of 12 networks (Fig.~\ref{fig:benefit}). Under heat-bath dynamics, the benefit is large and peaks at an intermediate noise level. Both parts of the pre-registered prediction N6 were met: a positive benefit at TF $=0.05$ in at least 10 of 12 networks, and a maximum of the mean benefit at an interior TF in $\{0.05,0.1,0.15\}$:
+\begin{itemize}
+\item $+0.141$ at TF $=0.05$;
+\item $+0.233$ at TF $=0.1$ (peak);
+\item $+0.159$ at TF $=0.3$.
+\end{itemize}
+The benefit was positive in 12 of 12 networks at every TF $>0$.
+Compensating a single region fully is harmful under sign dynamics: each of the three choices lowers recall by $0.31$--$0.32$ relative to no compensation, in 12 of 12 networks (pre-registered T4). The ordering of the three regions predicted by a signal-to-noise argument holds only on the means; the paired differences do not separate. Under heat-bath dynamics the harm largely disappears (exploratory; T4 was pre-registered for sign dynamics only). At TF $=0.1$ the changes are $-0.044$ ($R_1$), $-0.016$ ($R_2$) and $-0.012$ ($R_3$); the last two intervals include zero. At TF $=0.2$ they are $-0.006$ (interval includes zero), $+0.025$ and $+0.032$; compensating $R_2$ or $R_3$ alone lowered recall in only 1 of 12 networks. A possible reading, not tested, is that heat-bath dynamics also sees the gain restored in the compensated region, whereas sign dynamics sees only the distortion of the balance between regions (P2).
+
+\subsection{Robustness}
+\label{sec:robust}
+\paragraph{Weakening factor (Fig.~S3).} For every weakening factor $w\in\{0.3,0.5,0.7,1\}$ and every dynamics, the selective trace exceeded the damaged-rule trace in at least 11 of 12 networks (pre-registered N3). The magnitudes depend on $w$:
+\begin{itemize}
+\item selective rule (sign): $0.192$ at $w=0.3$, falling to $0.041$ at $w=1$ (deletion only);
+\item damaged rule: $0.017$, falling to $0.006$.
+\end{itemize}
+The size of the selective trace therefore cannot be quoted as a single number: it depends on a parameter whose biological value is not constrained.
+
+\paragraph{Load (Fig.~S4).} The selective trace exceeded the damaged-rule trace at every load that was not at ceiling (pre-registered N4). Three of nine load $\times$ dynamics combinations had no-compensation recall $\ge0.98$ and were excluded, as pre-registered. The damaged-rule trace itself depends strongly on load (exploratory): $\le0.0006$ at $K/N=0.05$, $0.0005$--$0.011$ at $0.08$, and $0.011$--$0.012$ at $0.12$. The relative difference between the final weight matrices of different orders is the same at all three loads ($0.219$; scale-invariance remark in Section~\ref{sec:theory}). What changes with load is therefore how visible the same weight difference is in recall. Within each dynamics, the net trace increased as recall without compensation decreased (3 of 3 dynamics, three points each; exploratory). A possible explanation, not tested, is that near capacity the attractors are shallow enough for small weight differences to matter.
+
+\paragraph{Uniform rule under heat-bath dynamics.} As expected from P2 and departure (b2), the uniform rule leaves a small trace under heat-bath dynamics:
+\begin{itemize}
+\item constant $\alpha=0.5$: net $0.0005$--$0.006$; the interval includes zero in three of the four $p_{\mathrm{del}}\times$TF cells, the exception being $p_{\mathrm{del}}=0.29$, TF $=0.2$ ($0.006$, above the null in 9 of 12 networks);
+\item decreasing schedule: net $0.005$--$0.020$, the largest value at $p_{\mathrm{del}}=0.29$ and TF $=0.2$ (12 of 12 networks).
+\end{itemize}
+At that point the raw $\Delta$ ($0.033$) exceeded the bound of $0.03$ that had been pre-registered for $p_{\mathrm{del}}=0.42$. The robustness criterion T6 did not include this bound, so this is not a violation of the pre-registration, but the generalisation ``uniform traces are at most $0.02$'' does not hold. By P2, the final matrices of different orders under the uniform rule differ only in their row gains $g^\pi$, so the trace must act through these gains; heat-bath dynamics sees a row gain as a change of the effective temperature of that row (P2 remark).
+
+\paragraph{History-dependent strength and delay (exploratory).}
+\begin{itemize}
+\item The $\alpha(d)$ trace varies non-monotonically with $d^*$: $0.035$--$0.083$ under sign dynamics for $d^*\in[0.2,0.35]$ (Fig.~S1).
+\item The cumulative-target trace rises from $0.013$ ($d^*=0$) to $0.050$ ($d^*=0.3$) and falls to $0.040$ at $d^*=0.4$ (Fig.~S5).
+\item Delaying the selective rule by one stage left its trace unchanged under sign dynamics ($0.177$ vs.\ $0.178$) and reduced it under heat-bath ($0.117$ vs.\ $0.129$ at TF $=0.1$; $0.051$ vs.\ $0.078$ at TF $=0.2$), consistent with remark (ii) after Corollary~\ref{cor:delay}.
+\end{itemize}
+
+%-------------------------------------------------------------- figures
+\begin{figure}[p]
+\centering\includegraphics[width=\textwidth]{Fig1_model.pdf}
+\caption{Model and protocol. (a) Three regions of $75$, $175$ and $250$ units; homogeneous coupling. (b) One damage stage acting on the columns of $R_2$: hatched, weakened by $0.5$ and then deleted with probability $p_{\mathrm{del}}$; yellow, columns rescaled by $f_i=1+\alpha d_i/s_i$ under the damaged-compartment rule (same columns) or the selective rule (all other columns). (c) Each of the six orders reaches the same final damage; $\Delta$ is the spread of mean recall over orders.}
+\label{fig:model}
+\end{figure}
+
+\begin{figure}[p]
+\centering\includegraphics[width=\textwidth]{Fig2_net_trace.pdf}
+\caption{Net order trace. (a) Construction of the net trace for one cell (damaged-compartment rule, decreasing $\alpha_k$, sign dynamics, $p_{\mathrm{del}}=0.42$); one row per network. Grey bars run from the mean to the 95th percentile of the permutation null; filled circles exceed the 95th percentile. (b) Net trace of four rules, $p_{\mathrm{del}}=0.42$. (c) The same at $p_{\mathrm{del}}=0.29$; values from an earlier run (main table) with the same damage/compensation code and seeds, with the permutation null computed separately. Net order trace: observed $\Delta$ minus the mean of a permutation null (order labels shuffled within each repetition, 500 permutations per network). Error bars: 95\% confidence intervals across networks ($n=12$; $t$ distribution, df $=11$).}
+\label{fig:net}
+\end{figure}
+
+\begin{figure}[p]
+\centering\includegraphics[width=\textwidth]{Fig3_amount_vs_variation.pdf}
+\caption{Amount versus variation of compensation. (a--c) Net order trace against effective compensation $e$. Dashed line: damaged-compartment rule with constant $\alpha$; $\Delta=0$ exactly for every $\alpha$ by P4, verified numerically as a matrix identity across all six orders ($<10^{-12}$) at $\alpha\in\{0,0.25,0.5,0.75,1\}$; recall was not simulated for this rule. Squares: selective rule, $\alpha\in\{0,0.25,0.5,0.75,1\}$. (d--f) Damaged-compartment rule with schedule $(\bar\alpha+\varepsilon,\bar\alpha,\bar\alpha-\varepsilon)$; filled and solid, $\bar\alpha=0.70$; open and dashed, $\bar\alpha=0.85$. The points at $\alpha=0$ (a--c) and $\varepsilon=0$ (d--f) are analytic zeros (matrix identity), not recall measurements. Columns: sign, heat-bath TF $=0.1$, heat-bath TF $=0.2$. Net order trace and error bars as in Fig.~\ref{fig:net}.}
+\label{fig:amount}
+\end{figure}
+
+\begin{figure}[p]
+\centering\includegraphics[width=0.5\textwidth]{Fig4_best_order.pdf}
+\caption{Best order (exploratory). Number of networks (of 12) in which each order gave the highest mean recall. Damaged-compartment rule, decreasing schedule $(1,0.85,0.70)$, $p_{\mathrm{del}}=0.42$. Next to each order: the strengths $(\alpha_{R_1},\alpha_{R_2},\alpha_{R_3})$ that the order assigns to the regions. By Corollary~\ref{cor:assign}, the order effect is exactly the effect of this assignment.}
+\label{fig:best}
+\end{figure}
+
+\begin{figure}[p]
+\centering\includegraphics[width=0.5\textwidth]{Fig5_benefit_vs_noise.pdf}
+\caption{Benefit of compensation. Damaged-compartment rule, $\alpha=1$, $p_{\mathrm{del}}=0.42$. Benefit: recall with compensation minus recall without compensation, averaged over orders. TF $=0$ is sign dynamics. Error bars as in Fig.~\ref{fig:net}.}
+\label{fig:benefit}
+\end{figure}
+
+%=====================================================================
+\section{Conditional analysis: heterogeneous coupling}
+\label{sec:hetero}
+An earlier version of this study used heterogeneous coupling between regions. This section reports those runs, because they are where the larger order effects of that version came from. The coupling matrix is $W_0=(\xi^\top\xi/N)\circ C$, with block values $C_{11}=2.0$, $C_{22}=1.5$, $C_{33}=0.8$, $C_{12}=1.8$, $C_{13}=1.2$ and $C_{23}=0.6$. These values were chosen, not derived from data. Damage, compensation, dynamics and the number of networks and repetitions are as in Section~\ref{sec:model}. The statistics differ: we report the raw order effect $\Delta$, the effect size $\eta^2$ of a repeated-measures ANOVA over orders (expected value $\approx0.10$ without an effect), and the number of networks with $p<0.05$. No permutation null was computed for this setting. The values in Section~\ref{sec:hetero-trace} come from an earlier code version. That run also contained two control cells with homogeneous coupling, and these reproduce the values of the current code with the same seeds to four decimals (decreasing schedule $0.0315$, selective rule $0.2612$, raw $\Delta$, sign dynamics); the operators are therefore the same in both versions. The other runs used the current code.
+
+All results in this section are exploratory unless stated otherwise. None was part of the public pre-registration.
+
+\subsection{The theory is unchanged}
+P1--P4 do not depend on $C$. Accordingly, constant $\alpha$ and region-specific $\alpha_r$ under the damaged-compartment rule gave $\Delta=0$ exactly under heat-bath dynamics, and the uniform rule with $\alpha=1$ gave $\Delta=0$ (analytic checks: P4, Corollaries~\ref{cor:assign} and~\ref{cor:uniform}). With $\alpha=0.5$, the uniform rule gave $0.006$ (TF $=0.1$) and $0.005$ (TF $=0.2$).
+
+\subsection{The trace of the decreasing schedule}
+\label{sec:hetero-trace}
+With the decreasing schedule $(1,0.85,0.70)$, the raw order effect was $0.110\pm0.013$ (sign), $0.074\pm0.012$ (TF $=0.1$) and $0.041\pm0.009$ (TF $=0.2$). It was significant in 12 of 12 networks under heat-bath dynamics, and the best order was $R_3\!\to\!R_2\!\to\!R_1$ in all 12 networks under sign dynamics. The raw effect with homogeneous coupling is $0.032$ (sign; Section~\ref{sec:size}).
+
+A $2\times2$ decomposition (sign dynamics) separates region size from coupling. With equal region sizes and heterogeneous coupling, the raw effect stayed at $0.098\pm0.012$. With the original sizes and homogeneous coupling, it fell to $0.032\pm0.010$, and the best order was no longer consistent. For the selective rule the pattern is reversed: $0.086\pm0.023$ with equal sizes and heterogeneous coupling, $0.261\pm0.022$ with the original sizes and homogeneous coupling. The trace of the damaged-compartment rule is therefore carried by coupling heterogeneity, and that of the selective rule by region size. The same pattern held under heat-bath dynamics.
+
+\subsection{Which region receives compensation}
+By Corollary~\ref{cor:assign}, the trace of the damaged-compartment rule is the effect of assigning compensation strengths to regions. We therefore ran the six assignments of $(1,0.85,0.70)$ directly. Each assignment was paired with a balanced assignment with the same tissue-level effective compensation, on the same networks, masks and cues (Table~\ref{tab:assign}). Under sign dynamics, the assignment $(\alpha_{R_1},\alpha_{R_2},\alpha_{R_3})=(0.70,0.85,1)$ was better than its balanced match by $+0.049\pm0.008$, and $(1,0.85,0.70)$ was worse by $-0.061\pm0.008$, both in 12 of 12 networks. Recall therefore depends on which region receives compensation, not on how unequal the assignment is: shifting compensation towards $R_1$, the region with the strongest coupling, made recall worse, and shifting it towards $R_3$ made it better. The same ordering held under heat-bath dynamics, with smaller differences.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lcccc}
+\hline
+$(\alpha_{R_1},\alpha_{R_2},\alpha_{R_3})$ & $e$ & sign & TF $=0.1$ & TF $=0.2$\\
+\hline
+$(1,0.85,0.70)$ & 0.825 & $-0.061\pm0.008$ & $-0.038\pm0.009$ & $-0.018\pm0.005$\\
+$(0.85,1,0.70)$ & 0.848 & $-0.045\pm0.009$ & $-0.028\pm0.005$ & $-0.013\pm0.006$\\
+$(1,0.70,0.85)$ & 0.827 & $-0.033\pm0.010$ & $-0.022\pm0.007$ & $-0.012\pm0.006$\\
+$(0.70,1,0.85)$ & 0.873 & $+0.005\pm0.010$ & $+0.006\pm0.007$ & $+0.006\pm0.005$\\
+$(0.85,0.70,1)$ & 0.852 & $+0.018\pm0.009$ & $+0.011\pm0.006$ & $+0.004\pm0.004$\\
+$(0.70,0.85,1)$ & 0.875 & $+0.049\pm0.008$ & $+0.032\pm0.007$ & $+0.017\pm0.006$\\
+\hline
+\end{tabular}
+\caption{Heterogeneous coupling: recall of each assignment minus that of a balanced assignment with the same effective compensation $e$ (exploratory). Mean $\pm$ 95\% CI over 12 networks.}
+\label{tab:assign}
+\end{table}
+
+\subsection{A signal-to-noise account}
+A mean-field estimate of the signal-to-noise ratio of the first-step field explains this pattern. For a row in region $a$,
+\begin{equation}
+\mathrm{SNR}_a=\frac{\big(\sum_r w_r C_{ar} n'_r\big)^2}{\sum_r w_r^2 C_{ar}^2 n'_r},
+\label{eq:snr}
+\end{equation}
+where $n'_r$ is the number of surviving inputs from region $r$ and $w_r$ their mean weight after damage and compensation. The network SNR is the row-weighted mean over regions. Compensating a region multiplies its $w_r$. Because $C$ varies across row regions, no single assignment equalises $w_rC_{ar}$ in all rows; the SNR is maximised by a compromise. This model was formulated after the assignment runs above. Four predictions derived from it were then written down before a new run and stored as a time-stamped project document. They were not part of the public pre-registration. Under sign dynamics:
+\begin{itemize}
+\item H1: full compensation of a single region is worse than no compensation, least so for $R_3$. All three were worse in 12 of 12 networks ($R_3$: $-0.153\pm0.026$; $R_2$: $-0.220\pm0.022$; $R_1$: $-0.222\pm0.024$). $R_3$ was the least harmful, but $R_2$ and $R_1$ did not separate, although the model predicted a large difference.
+\item H2: among assignments with equal effective compensation, the predicted order of recall held under all three dynamics; the assignment predicted worst, $(1,1,0.6)$, was the most harmful tested ($-0.090\pm0.012$, 12 of 12 networks).
+\item H3: a partial assignment skewed to $R_3$, $(0.1,0.3,0.5)$, beat both no compensation and full compensation. It raised recall by $+0.066\pm0.016$ over no compensation, in 12 of 12 networks. Under sign dynamics, compensation improved recall only when it was skewed towards $R_3$: $(0.1,0.3,0.5)$ by $+0.066$, $(0.5,0.9,1)$ by $+0.048\pm0.014$ and $(0.70,0.85,1)$ by $+0.041\pm0.009$ (12 of 12 networks each); full compensation of all regions lowered it ($-0.008\pm0.004$).
+\item H4: the analytic SNR and the SNR measured from the first-step field across nine assignments had Spearman $\rho=0.996$.
+\end{itemize}
+The model is a first-step, mean-field approximation, and it was tested with one coupling matrix at one load. Its form was chosen after the assignment results were seen.
+
+\subsection{Noise scaled with the field}
+In the main runs the heat-bath temperature is fixed by the intact network. If instead it is scaled with the damaged network's own field, the benefit of compensation disappears (overlap $0.374$ without and $0.372$ with full compensation, TF $=0.1$), but the trace of the decreasing schedule does not change ($0.074$ under both). The benefit of compensation therefore depends on the assumption of fixed noise; the trace does not. This was tested only with heterogeneous coupling.
+
+\subsection{Summary}
+With this coupling matrix, the trace of the plausible rule is about three times as large as with homogeneous coupling, has a consistent best order, and is explained by which region receives compensation. The size of the effect is a property of the chosen coupling matrix, which is not constrained by data. We therefore treat the homogeneous setting as the main result and this section as conditional on $C$.
+
+%=====================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{A map of conditions.} The question was whether the order of regional damage can leave a trace in a memory network at matched final damage. Damage alone cannot leave one when the damage of each stage is fixed in advance (P1). Compensation can, but only some kinds of compensation. Row-proportional compensation is invisible to sign dynamics (P2), full restoration on a fixed set is a function of the final state (P3), and compensation confined to the damaged inputs reduces to an assignment of strengths to regions (P4). Every trace we observed falls under one of the departures listed in Section~\ref{sec:departures} (Table~\ref{tab:departures}). We have not shown that the list is exhaustive. Departures (c) and (d) follow from the proofs but were not simulated.
+
+\paragraph{Why the plausible trace is small.} In the setting we consider most plausible, compensation restores the inputs that were lost, where they were lost. Then the order matters only through which region receives which strength (Corollary~\ref{cor:assign}). A trace therefore needs a strength that changes between stages, and its size follows the variation, not the amount (Fig.~\ref{fig:amount}). For the decreasing schedule $(1,0.85,0.70)$ the net trace is about $0.01$ in overlap, and it exceeds the permutation null in 6--9 of 12 networks. Plotting the trace against the effective compensation, as suggested by the question of how compensation intensity shapes the effect, gives a flat zero for this rule at every constant strength. We did not observe a threshold or abrupt transition in the strength sweeps: the trace rose monotonically with $\varepsilon$ (N1) and, for the selective rule, with $\alpha$ (N2). These sweeps used a coarse grid, so a transition between grid points cannot be excluded.
+
+\paragraph{Large traces need overlapping supports.} The selective rule rescales inputs that later stages will damage, so the stages interact directly (departure (b1)). Its trace is an order of magnitude larger, and grows with the amount of compensation. Its consistent best order, however, disappears when the regions have equal sizes (N5). A large and reproducible order effect in such a model should therefore be checked against region size before it is read as a property of the sequence.
+
+\paragraph{Visibility near capacity (exploratory).} The relative difference between the final weight matrices of two orders does not depend on the load (0.219 at all three loads), yet the recall trace of the damaged-compartment rule grows as recall without compensation declines. The same weight difference is therefore more visible when the network is close to its capacity. We have not tested the mechanism. The pattern resembles the idea of cognitive reserve, in which similar pathology has different consequences depending on how close a system is to its limits; we offer this only as an analogy.
+
+\paragraph{Timescale and dynamics of compensation.} The model applies one compensation step after each damage stage. For the damaged-compartment rule this choice does not matter: compensation delayed by a stage gives the identical final matrix when it uses the stored damage (Corollary~\ref{cor:delay}). Stacked or continuous compensation is not covered by this result. Whether compensation helps at all depends on the dynamics. Under sign dynamics, compensation cannot act through row gain (P2). It can still change recall by redistributing input across regions; under heterogeneous coupling this helped only when compensation was skewed towards $R_3$ (Section~\ref{sec:hetero}). Under heat-bath dynamics at fixed temperature, compensation also restores gain, with a benefit that peaks at an intermediate noise level (Fig.~\ref{fig:benefit}). With heterogeneous coupling, the benefit disappeared when the noise was scaled with the network's own field, while the trace did not change (Section~\ref{sec:hetero}).
+
+\paragraph{Biological limits.}
+\begin{itemize}
+\item \emph{Injury model.} Damage is presynaptic: the outgoing weights of a damaged region are weakened and then deleted. The deletion fractions come from autopsy synapse counts \cite{Scheff1990}. The weakening factor is not constrained by data, and the size of the selective trace depends on it ($0.192$ at $w=0.3$ to $0.041$ at $w=1$, sign dynamics).
+\item \emph{Calibration.} The only data-based anchor is the tissue-level effective compensation in layer III at autopsy, $0.71$--$0.74$, from cross-sectional data. The damage-dependent schedule $\alpha(d)$ ($e=0.805$) has no anchor in the data. The anchor was first considered for this schedule; the pre-registration assigned it to the cumulative-target rule, and we report the runs as registered.
+\item \emph{Time course.} The reference to inflammation-related phases of plasticity after traumatic injury \cite{Calderone2024} supports a stage-dependent strength only qualitatively.
+\item \emph{Network.} The model uses binary units, Hebbian weights, three regions and no learning after damage. Homogeneous coupling is our choice for the main analysis; the heterogeneous matrix of Section~\ref{sec:hetero} is equally a choice. The results may not transfer to spiking networks or to networks whose structure is learned.
+\end{itemize}
+
+\paragraph{Statistical limits.}
+\begin{itemize}
+\item All simulations use one network size ($N=500$) and 12 networks per cell.
+\item The permutation null of the main table was added after the main-table run; the net values there are post hoc (Section~\ref{sec:size}).
+\item Section~\ref{sec:hetero} reports raw order effects without a permutation null, so its values cannot be compared directly with the net traces of Section~\ref{sec:results}.
+\item Many cells and three dynamics were tested, and no correction for multiple comparisons was applied. The pre-registered predictions were evaluated against their stated criteria; the exploratory results should be read as such.
+\item That the pre-registered runs started after the pushes rests on the author's statement (Section~\ref{sec:model}).
+\end{itemize}
+
+\paragraph{A parallel with fatigue.} P1 plays the role of linear damage accumulation, under which load sequence does not matter \cite{Miner1945}. In fatigue, sequence effects come from state carried along the load path, such as residual stresses ahead of a crack \cite{Schijve2009}. Here the state carried along the damage path is the compensation history: a strength that depends on the stage, or rescaled inputs that later stages remove. The parallel is in the structure of the question and of its answer, not a formal equivalence.
+
+\paragraph{Future work.} Heterogeneity derived from learning rather than imposed; damage regimes that vary across neurons, as in presynaptic models of focal axonal swelling \cite{Weber2017}; stacked and continuous-time compensation; and spiking networks.
+
+%=====================================================================
+\section*{Data, code and pre-registration}
+Code, raw outputs, pre-registration files and the automated figure checks are available at \url{https://github.com/teomandinckurt/degradation-order-memory} (branch \texttt{preregistration}) \todo{archive a release on Zenodo and add its DOI}. The pre-registration commits and their push times are listed in Section~\ref{sec:model}. The heterogeneous-coupling analyses are in \texttt{analysis/heterogeneous}.
+\section*{Use of AI tools}
+%% Disclosure as decided by the author.
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}
