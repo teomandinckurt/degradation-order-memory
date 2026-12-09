@@ -23,7 +23,7 @@
   - ilk sonuç commit'i `8d165a6`: push **19:20:20Z** (22:20:20 TSİ).
   - Ön kaydın sonuçlardan ~51 dk önce sunucuya ulaştığı bağımsız olarak doğrulandı. Ana tablo koşusunun push'tan sonra başladığı ise yazarın beyanı (koşu zamanı sunucuda kayıtlı değil).
 - Denetçi iki şeyi doğruladı: ön kayıt ayrı bir commit'te duruyor ve sonuç commit'inde (`8d165a6`) değiştirilmemiş.
-- **Açık:** GitHub'ın push kaydı henüz alınmadı (Activity sayfası). Makale için ön kayıt ayrıca OSF veya Zenodo'ya yüklenecek.
+- **Açık:** Ön kaydın OSF ya da Zenodo'ya ayrıca yüklenmesi (push kaydı yukarıda alındı).
 
 **Kod:** `exp5_v1.py` (ana tablo), `exp5_null_v1.py` (permütasyon null'ı; denetçinin `audit_exp5_v1.py` dosyasının heat-bath ve p_del parametreli sürümü).
 **Ham çıktılar:** `exp5_p042_raw.txt`, `exp5_p029_raw.txt`, `exp5_nulls_raw.txt`, `exp5_nulls_unif_raw.txt`.
