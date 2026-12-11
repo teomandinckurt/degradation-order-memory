@@ -1,0 +1,13 @@
+# long_horizon_v1 period — hasarlı-azalan, sign, 500 güncelleme, tekrar 0, 12 ağ × 6 sıra × 60 ipucu = 4320
+
+- periyot 1: 2391 (55.35%)
+- periyot 2: 1854 (42.92%)
+- periyot 3: 28 (0.65%)
+- periyot 4: 7 (0.16%)
+- periyot 5: 4 (0.09%)
+- periyot 6: 8 (0.19%)
+- periyot 7: 3 (0.07%)
+- periyot 8: 10 (0.23%)
+- periyot 9: 5 (0.12%)
+- periyot 10: 2 (0.05%)
+- periyot >10 ya da periyodik değil: 8 (0.19%)
