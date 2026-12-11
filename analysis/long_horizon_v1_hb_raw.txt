@@ -1,0 +1,5 @@
+# long_horizon_v1 hb — homojen, p_del=0.42; 12 ağ × 10 tekrar; NPERM=500
+
+| hücre | ham Δ50 | ham Δ200 | ham Δ200−Δ50 (ağ başına) | net 50 | net 200 | net 200−50 (ağ başına) |
+|---|---|---|---|---|---|---|
+| damaged, decreasing (heat-bath TF=0.1) | 0.0261 | 0.0235 | -0.0027 ± 0.0030 | 0.0110 | 0.0060 | -0.0050 ± 0.0030 |

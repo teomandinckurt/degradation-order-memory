@@ -9,6 +9,8 @@ Kipler:
   hb     : hasarlı-azalan, ısı banyosu TF=0.1, 50 ve 200 güncelleme (aynı RNG dizisi; 50. adım ana kodla aynı).
   period : hasarlı-azalan, sign, 500 güncelleme, tekrar 0, 12 ağ × 6 sıra × 60 ipucu; periyot ≤ 10.
   e      : her atamanın gerçek etkin telafisi e (12 ağ × 10 tekrar ortalaması), hasarlı kural.
+  hbdrift: ısı banyosu TF=0.1'de ortalama overlap 50/100/200 adımda (hasarlı-azalan, 6 sıra; ve hasarsız ağ),
+           ilk 4 ağ × 3 tekrar — 50 adımda durağan değere varılıp varılmadığı.
 Kullanım: python long_horizon_v1.py <kip> [NNET] [NREP]
 """
 import sys
@@ -136,6 +138,20 @@ if __name__ == "__main__":
         print(f"# long_horizon_v1 period — hasarlı-azalan, sign, 500 güncelleme, tekrar 0, {n} ağ × 6 sıra × {E.K} ipucu = {tot}\n")
         for q in sorted(per, key=lambda x: (x is None, x)):
             print(f"- periyot {q if q else '>10 ya da periyodik değil'}: {per[q]} ({per[q] / tot:.2%})")
+    elif MODE == 'hbdrift':
+        o = {k: [] for k in (50, 100, 200)}; o0 = {k: [] for k in (50, 200)}
+        for seed in E.SEEDS[:4]:
+            P, W0 = E.build(seed); nz0 = W0 != 0; T = 0.1 * np.median(np.abs(W0 @ E.cues(P, 0)))
+            for rep in range(3):
+                m = E.colmasks(5000 + rep + 100 * seed); cu = E.cues(P, rep); cache = {}
+                st0 = hb_steps(W0, cu.copy(), T, 7 + rep, {50, 200})
+                for k in (50, 200): o0[k].append(E.overlap(st0[k], P))
+                for pp in E.PERMS:
+                    W = W_for(W0, nz0, pp, m, 'sched', dict(sched=SCH), cache); st = hb_steps(W, cu.copy(), T, 7 + rep, {50, 100, 200})
+                    for k in o: o[k].append(E.overlap(st[k], P))
+        print("# long_horizon_v1 hbdrift — ısı banyosu TF=0.1, ilk 4 ağ × 3 tekrar\n")
+        print("- hasarlı-azalan, 6 sıra, ortalama overlap: " + ", ".join(f"{k} adım {np.mean(v):.4f}" for k, v in o.items()))
+        print("- hasarsız ağ, ortalama overlap: " + ", ".join(f"{k} adım {np.mean(v):.4f}" for k, v in o0.items()))
     elif MODE == 'e':
         print(f"# long_horizon_v1 e — hasarlı kural, her atamanın etkin telafisi e, {n} ağ × {NREP} tekrar\n")
         def assign_W(W0, m, a):

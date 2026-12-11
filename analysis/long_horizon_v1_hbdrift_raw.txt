@@ -1,0 +1,4 @@
+# long_horizon_v1 hbdrift — ısı banyosu TF=0.1, ilk 4 ağ × 3 tekrar
+
+- hasarlı-azalan, 6 sıra, ortalama overlap: 50 adım 0.4541, 100 adım 0.3665, 200 adım 0.3186
+- hasarsız ağ, ortalama overlap: 50 adım 0.9744, 200 adım 0.9596
