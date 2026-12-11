@@ -1,0 +1,202 @@
+\begin{thebibliography}{26}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Braak and Braak(1991)]{Braak1991}
+Heiko Braak and Eva Braak.
+\newblock Neuropathological stageing of {Alzheimer}-related changes.
+\newblock \emph{Acta Neuropathologica}, 82\penalty0 (4):\penalty0 239--259,
+  1991.
+
+\bibitem[Venkatraghavan et~al.(2025)Venkatraghavan, Archetti, Bourgeat,
+  et~al.]{Venkatraghavan2025}
+Vikram Venkatraghavan, Damiano Archetti, Pierrick Bourgeat, et~al.
+\newblock A large-scale multi-centre study characterising atrophy heterogeneity
+  in {Alzheimer's} disease.
+\newblock \emph{NeuroImage}, 318:\penalty0 121381, 2025.
+
+\bibitem[Horn et~al.(1993)Horn, Ruppin, Usher, and Herrmann]{Horn1993}
+David Horn, Eytan Ruppin, Marius Usher, and Michael Herrmann.
+\newblock Neural network modeling of memory deterioration in {Alzheimer's}
+  disease.
+\newblock \emph{Neural Computation}, 5\penalty0 (5):\penalty0 736--749, 1993.
+
+\bibitem[Ruppin and Reggia(1995)]{Ruppin1995}
+Eytan Ruppin and James~A. Reggia.
+\newblock Patterns of functional damage in neural network models of associative
+  memory.
+\newblock \emph{Neural Computation}, 7\penalty0 (5):\penalty0 1105--1127, 1995.
+\newblock \doi{10.1162/neco.1995.7.5.1105}.
+
+\bibitem[Weber et~al.(2017)Weber, Maia, and Kutz]{Weber2017}
+Melanie Weber, Pedro~D. Maia, and J.~Nathan Kutz.
+\newblock Estimating memory deterioration rates following neurodegeneration and
+  traumatic brain injuries in a {H}opfield network model.
+\newblock \emph{Frontiers in Neuroscience}, 11:\penalty0 623, 2017.
+\newblock \doi{10.3389/fnins.2017.00623}.
+
+\bibitem[Miner(1945)]{Miner1945}
+Milton~A. Miner.
+\newblock Cumulative damage in fatigue.
+\newblock \emph{Journal of Applied Mechanics}, 12\penalty0 (3):\penalty0
+  A159--A164, 1945.
+\newblock \doi{10.1115/1.4009458}.
+
+\bibitem[Schijve(2009)]{Schijve2009}
+Jaap Schijve.
+\newblock \emph{Fatigue of Structures and Materials}.
+\newblock Springer, Dordrecht, 2 edition, 2009.
+\newblock \doi{10.1007/978-1-4020-6808-9}.
+
+\bibitem[DeKosky and Scheff(1990)]{DeKosky1990}
+Steven~T. DeKosky and Stephen~W. Scheff.
+\newblock Synapse loss in frontal cortex biopsies in {Alzheimer's} disease:
+  correlation with cognitive severity.
+\newblock \emph{Annals of Neurology}, 27\penalty0 (5):\penalty0 457--464, 1990.
+
+\bibitem[Scheff et~al.(1990)Scheff, DeKosky, and Price]{Scheff1990}
+Stephen~W. Scheff, Steven~T. DeKosky, and Douglas~A. Price.
+\newblock Quantitative assessment of cortical synaptic density in {Alzheimer's}
+  disease.
+\newblock \emph{Neurobiology of Aging}, 11\penalty0 (1):\penalty0 29--37, 1990.
+
+\bibitem[Turrigiano(2008)]{Turrigiano2008}
+Gina~G. Turrigiano.
+\newblock The self-tuning neuron: synaptic scaling of excitatory synapses.
+\newblock \emph{Cell}, 135\penalty0 (3):\penalty0 422--435, 2008.
+\newblock \doi{10.1016/j.cell.2008.10.008}.
+
+\bibitem[Wang et~al.(2021{\natexlab{a}})Wang, He, Wang, Hramov, Fan, Yuan, Luo,
+  and Kurths]{Wang2021a}
+Weiping Wang, Chang He, Zhen Wang, Alexander Hramov, Denggui Fan, Manman Yuan,
+  Xiong Luo, and J{\"u}rgen Kurths.
+\newblock Dynamic analysis of synaptic loss and synaptic compensation in the
+  process of associative memory ability decline in {Alzheimer's} disease.
+\newblock \emph{Applied Mathematics and Computation}, 408:\penalty0 126372,
+  2021{\natexlab{a}}.
+\newblock \doi{10.1016/j.amc.2021.126372}.
+
+\bibitem[Wang et~al.(2021{\natexlab{b}})Wang, He, Wang, Cheng, Mo, Tian, Fan,
+  Luo, Yuan, and Kurths]{Wang2021b}
+Weiping Wang, Chang He, Zhen Wang, Jun Cheng, Xishuo Mo, Kuo Tian, Denggui Fan,
+  Xiong Luo, Manman Yuan, and J{\"u}rgen Kurths.
+\newblock Dynamic analysis of disease progression in {Alzheimer's} disease
+  under the influence of hybrid synapse and spatially correlated noise.
+\newblock \emph{Neurocomputing}, 456:\penalty0 23--35, 2021{\natexlab{b}}.
+\newblock \doi{10.1016/j.neucom.2021.05.067}.
+
+\bibitem[Abuhassan et~al.(2014)Abuhassan, Coyle, Belatreche, and
+  Maguire]{Abuhassan2014}
+Kamal Abuhassan, Damien Coyle, Ammar Belatreche, and Liam Maguire.
+\newblock Compensating for synaptic loss in {Alzheimer's} disease.
+\newblock \emph{Journal of Computational Neuroscience}, 36\penalty0
+  (1):\penalty0 19--37, 2014.
+\newblock \doi{10.1007/s10827-013-0462-8}.
+
+\bibitem[Menezes and Monteiro(2011)]{Menezes2011}
+Ronaldo~A. Menezes and Luiz H.~A. Monteiro.
+\newblock Synaptic compensation on {Hopfield} network: implications for memory
+  rehabilitation.
+\newblock \emph{Neural Computing and Applications}, 20:\penalty0 753--757,
+  2011.
+\newblock \doi{10.1007/s00521-010-0480-7}.
+
+\bibitem[Horn et~al.(1996)Horn, Levy, and Ruppin]{Horn1996}
+David Horn, Nir Levy, and Eytan Ruppin.
+\newblock Neuronal-based synaptic compensation: a computational study in
+  {Alzheimer's} disease.
+\newblock \emph{Neural Computation}, 8\penalty0 (6):\penalty0 1227--1243, 1996.
+
+\bibitem[Saeedghalati and Abbassian(2015)]{Saeedghalati2015}
+Mohammadkarim Saeedghalati and Abdolhosein Abbassian.
+\newblock Modeling spatio-temporal dynamics of network damage and network
+  recovery.
+\newblock \emph{Frontiers in Computational Neuroscience}, 9:\penalty0 130,
+  2015.
+\newblock \doi{10.3389/fncom.2015.00130}.
+
+\bibitem[Barrett et~al.(2016)Barrett, Den{\`e}ve, and Machens]{Barrett2016}
+David G.~T. Barrett, Sophie Den{\`e}ve, and Christian~K. Machens.
+\newblock Optimal compensation for neuron loss.
+\newblock \emph{eLife}, 5:\penalty0 e12454, 2016.
+\newblock \doi{10.7554/eLife.12454}.
+
+\bibitem[Bachmann et~al.(2020)Bachmann, Tetzlaff, Duarte, and
+  Morrison]{Bachmann2020}
+Claudia Bachmann, Tom Tetzlaff, Renato Duarte, and Abigail Morrison.
+\newblock Firing rate homeostasis counteracts changes in stability of recurrent
+  neural networks caused by synapse loss in {Alzheimer's} disease.
+\newblock \emph{PLoS Computational Biology}, 16\penalty0 (8):\penalty0
+  e1007790, 2020.
+\newblock \doi{10.1371/journal.pcbi.1007790}.
+
+\bibitem[Sajid et~al.(2020)Sajid, Parr, Gajardo-Vidal, Price, and
+  Friston]{Sajid2020b}
+Noor Sajid, Thomas Parr, Andrea Gajardo-Vidal, Cathy~J. Price, and Karl~J.
+  Friston.
+\newblock Paradoxical lesions, plasticity and active inference.
+\newblock \emph{Brain Communications}, 2\penalty0 (2):\penalty0 fcaa164, 2020.
+\newblock \doi{10.1093/braincomms/fcaa164}.
+
+\bibitem[Sajid et~al.(2021)Sajid, Holmes, Hope, Fountas, Price, and
+  Friston]{Sajid2021}
+Noor Sajid, Emma Holmes, Thomas~M. Hope, Zafeirios Fountas, Cathy~J. Price, and
+  Karl~J. Friston.
+\newblock Simulating lesion-dependent functional recovery mechanisms.
+\newblock \emph{Scientific Reports}, 11:\penalty0 7475, 2021.
+\newblock \doi{10.1038/s41598-021-87005-4}.
+
+\bibitem[Alstott et~al.(2009)Alstott, Breakspear, Hagmann, Cammoun, and
+  Sporns]{Alstott2009}
+Jeff Alstott, Michael Breakspear, Patric Hagmann, Leila Cammoun, and Olaf
+  Sporns.
+\newblock Modeling the impact of lesions in the human brain.
+\newblock \emph{PLoS Computational Biology}, 5\penalty0 (6):\penalty0 e1000408,
+  2009.
+\newblock \doi{10.1371/journal.pcbi.1000408}.
+
+\bibitem[Ngamsa~Tegnitsap et~al.(2026)Ngamsa~Tegnitsap, Kamdem~Kuate,
+  et~al.]{Tegnitsap2026}
+Joakim~Vianney Ngamsa~Tegnitsap, Paul~Didier Kamdem~Kuate, et~al.
+\newblock Experimental electronic modeling of focal and progressive brain
+  lesion processes using a network of single-transistor chaotic oscillators.
+\newblock \emph{Physical Review Research}, 8:\penalty0 013098, 2026.
+\newblock \doi{10.1103/16f3-t125}.
+
+\bibitem[Hopfield(1982)]{Hopfield1982}
+John~J. Hopfield.
+\newblock Neural networks and physical systems with emergent collective
+  computational abilities.
+\newblock \emph{Proceedings of the National Academy of Sciences USA},
+  79\penalty0 (8):\penalty0 2554--2558, 1982.
+\newblock \doi{10.1073/pnas.79.8.2554}.
+
+\bibitem[Amit et~al.(1985)Amit, Gutfreund, and Sompolinsky]{Amit1985}
+Daniel~J. Amit, Hanoch Gutfreund, and Haim Sompolinsky.
+\newblock Storing infinite numbers of patterns in a spin-glass model of neural
+  networks.
+\newblock \emph{Physical Review Letters}, 55\penalty0 (14):\penalty0
+  1530--1533, 1985.
+\newblock \doi{10.1103/PhysRevLett.55.1530}.
+
+\bibitem[Calderone et~al.(2024)Calderone, Latella, Cardile, Gangemi, Corallo,
+  Rifici, Quartarone, and Calabr{\`o}]{Calderone2024}
+Andrea Calderone, Desir{\`e}e Latella, Davide Cardile, Antonio Gangemi,
+  Francesco Corallo, Carmela Rifici, Angelo Quartarone, and Rocco~Salvatore
+  Calabr{\`o}.
+\newblock The role of neuroinflammation in shaping neuroplasticity and recovery
+  outcomes following traumatic brain injury: A systematic review.
+\newblock \emph{International Journal of Molecular Sciences}, 25:\penalty0
+  11708, 2024.
+\newblock \doi{10.3390/ijms252111708}.
+
+\bibitem[Guest et~al.(2020)Guest, Caso, and Cooper]{Guest2020}
+Olivia Guest, Andrea Caso, and Richard~P. Cooper.
+\newblock On simulating neural damage in connectionist networks.
+\newblock \emph{Computational Brain \& Behavior}, 3:\penalty0 289--321, 2020.
+\newblock \doi{10.1007/s42113-020-00081-z}.
+
+\end{thebibliography}
