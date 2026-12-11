@@ -25,6 +25,12 @@ The model is a theoretical abstraction. It does not show that damage order matte
 
 The prediction files are in `preregistration/`. Raw outputs were first committed after these pushes (`8d165a6`, `3f31c69`).
 
+## Repository history
+
+- Pre-registration commits: `6993c78` and `6d1a70e`. First raw results: `8d165a6` and `3f31c69`.
+- The manuscript version submitted to arXiv is at the tag `arxiv-v1`.
+- The commits in between are working records of the analyses and the manuscript; some of their messages are in Turkish.
+
 ## Layout
 
 | Path | Contents |
