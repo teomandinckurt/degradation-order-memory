@@ -67,7 +67,7 @@ Matrisler özdeş olduğu için, her dinamikte Δ = 0 tam olarak sağlanıyor. H
 | B, ᾱ = 0.70; ε = 0, .05, …, .30 | 0, .004, .009, .014, .024, .036, .041 | 0, .002, .006, .013, .020, .029, .037 | 0, .004, .008, .013, .019, .025, .030 |
 
 - Toplam telafi sabit tutulduğunda (ortalama α değişmiyor), iz yalnız evreler arası farkla büyüyor. Her ailede ve her dinamikte ilişki tam monoton.
-- Bu, Maia'nın "telafi şiddeti" sorusuna verilecek en doğrudan cevap. Hasarlı kuralda izi belirleyen telafinin **miktarı** değil, evreden evreye **değişimi**. Miktar etkisini sabit α satırları gösteriyor: orada iz her α'da tam sıfır (D1a).
+- Bu, "telafi şiddeti" sorusuna verilecek en doğrudan cevap. Hasarlı kuralda izi belirleyen telafinin **miktarı** değil, evreden evreye **değişimi**. Miktar etkisini sabit α satırları gösteriyor: orada iz her α'da tam sıfır (D1a).
 
 ### N2: F3a, seçici kural (e, net iz)
 
@@ -175,13 +175,13 @@ N4'ün kendisi de sınırda geçti. Dokuz kombinasyonun üçü tavan kuralıyla 
 
 ## 6. Makaleye etkisi
 
-1. **Maia'nın sorusunun cevabı figürle desteklendi** (F3a + F3b):
+1. **Telafi şiddeti sorusunun cevabı figürle desteklendi** (F3a + F3b):
    - hasarlı kuralda miktar etkisi sıfır;
    - iz, değişimle monoton büyüyor;
    - seçici kuralda iz miktarla büyüyor.
 
    Hepsi ön kayıtlı.
-2. **Gecikme önermesi** (P4-gecikme) sayısal olarak doğrulandı. Maia'nın zaman ölçeği sorusuna, hasarlı kural sınıfı için kesin bir cevap.
+2. **Gecikme önermesi** (P4-gecikme) sayısal olarak doğrulandı. Zaman ölçeği sorusuna, hasarlı kural sınıfı için kesin bir cevap.
 3. **Yeni sınır:** Hasarlı kuralın izi kapasiteye yakın yükte var, düşük yükte yok. Bu ana bulgunun kapsamını daraltıyor ve makalede açıkça yazılmalı.
 4. **Zayıflatma çarpanı** sıralamayı değiştirmiyor, büyüklükleri değiştiriyor. 0.5'in gerekçesi, Weber'deki yansıma tipiyle tutarlılık. Bütün aralık S1'de raporlanacak.
 5. **Seçici kuralın tutarlı sırası bölge boyutundan geliyor** (S7). Bu iddia artık doğrudan sınanmış durumda.

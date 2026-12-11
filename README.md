@@ -1,93 +1,68 @@
-Degradation-Order Memory Network
-Simulation code for the computational study:
-Does the Order of Neurodegeneration Determine Memory Failure?  
-Testing Load-Sequence Effects in a Hopfield Memory Network
-Overview
-This repository contains the Python scripts used to study whether the temporal order of regional network degradation changes associative-memory retrieval when the same nominal regional degradation schedule is applied in different orders.
-The model is a simplified heterogeneous Hopfield-type associative-memory network with three abstract regional compartments (R1, R2, R3). Regional connectivity is degraded sequentially, with or without compensatory reweighting between stages. The model is intended as a controlled theoretical abstraction rather than an anatomical reconstruction of neurodegeneration.
-The core mechanistic question is whether intermediate compensation introduces history dependence: without compensation, regional degradation operations are order-independent in the model; with compensation between degradation stages, the state of the network entering a later degradation stage depends on the earlier stages.
-Key findings
-Under the primary model formulation:
-Degradation order significantly affected associative-memory retrieval (repeated-measures ANOVA, partial η² = 0.69).
-The order effect disappeared without intermediate compensation.
-The effect persisted across 12 independent network/pattern realizations.
-The effect persisted across the tested network sizes and degradation severities.
-A homogeneous-network control showed no systematic permutation effect.
-A 2×2 heterogeneity decomposition identified connectivity heterogeneity as the primary structural contributor to order dependence in the tested model, while region-size heterogeneity amplified the effect through a significant interaction.
-Repository contents
-Primary analyses
-`01_main_experiment.py` — Main six-permutation experiment and controls for no compensation and simultaneous degradation.
-`02_compensation_sweep.py` — Order effect across compensation strengths.
-`03_audit.py` — Methodological audit comparing alternative degradation formulations and symmetry handling.
-`04_n_sweep.py` — Robustness across network sizes (N = 300, 500, 1000) and two degradation formulations.
-`05_severity_sweep.py` — Order effect across degradation severity values.
-`06_compensation_exhaustion.py` — Limited compensation-capacity analysis across compensation ceilings and degradation severities.
-Additional robustness / mechanistic controls
-`07_independent_network_replicates.py` — Replication across 12 independent network/pattern realizations, with five noisy-cue replicates averaged within each network realization.
-`08_homogeneous_network_control.py` — Homogeneous-network control with equal region sizes and unit connectivity scaling, testing whether the order effect depends on the imposed regional heterogeneity.
-`09_heterogeneity_decomposition.py` — 2×2 factorial decomposition of region-size and connectivity heterogeneity, separating their main effects and interaction on degradation-order dependence.
-Model and main parameters
-Unless otherwise specified within an individual script, the main configuration is:
-Network size: `N = 500`
-Stored patterns: `K = 60`
-Cue noise: `0.10`
-Degradation severity per stage: `0.50`
-Compensation strength: `1.0`
-Main-experiment cue replicates: `50`
-Maximum retrieval iterations: `50`
-The heterogeneous three-region architecture uses region sizes of 75, 175, and 250 neurons. Intra- and inter-regional connectivity scaling factors are specified directly in the scripts.
-The six degradation orders are all permutations of R1, R2, and R3.
-Requirements
-The scripts require:
-Python 3.10 or newer
-NumPy
-SciPy
-No GPU-specific libraries are required. The analyses are CPU-based.
-Install locally with:
+# Degradation-order memory network
+
+Code, raw outputs and pre-registration for the preprint
+
+**When does the order of regional damage matter? Compensation classes that do and do not leave an order trace in an attractor memory network**
+Teoman Dinçkurt (arXiv link will be added here)
+
+The version used for the arXiv v1 preprint is tagged `arxiv-v1` on the `preregistration` branch.
+
+## What the study does
+
+A three-region Hopfield network (N = 500, K = 60, regions of 75/175/250 units) receives presynaptic (column) damage one region at a time, with a compensation step after each stage. All six damage orders reach the same final damage. The question is which compensation rules leave a trace of the order in recall.
+
+- **Theory (P1–P4):** damage alone, row-proportional compensation under sign dynamics, full restoration on a fixed set, and compensation confined to the damaged inputs at a constant strength leave no order trace. Under the last rule, an order effect reduces exactly to an assignment of compensation strength to regions.
+- **Simulations:** 12 networks × 10 repetitions, sign and heat-bath dynamics, with pre-registered predictions and a permutation null. Net order traces are small for the reference rule (≈ 0.01 in overlap for a declining strength) and larger (0.08–0.19) when compensation rescales inputs that later stages will damage; the consistent best order of the latter is a region-size artifact.
+
+The model is a theoretical abstraction. It does not show that damage order matters in Alzheimer's disease.
+
+## Pre-registration
+
+| What | Commit | Pushed (UTC) |
+|---|---|---|
+| Model freeze and main-table predictions | `6993c78` | 2026-11-28 18:29:04 |
+| Parameter-sweep predictions | `6d1a70e` | 2026-11-29 13:39:35 |
+
+The prediction files are in `preregistration/`. Raw outputs were first committed after these pushes (`8d165a6`, `3f31c69`).
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `paper/` | Manuscript source and PDF (`manuscript_v31` is the arXiv v1 text), `refs.bib` |
+| `analysis/` | Current code and raw outputs (homogeneous coupling, main results) |
+| `analysis/heterogeneous/` | Heterogeneous-coupling analyses (Section 5); see its README |
+| `figures/` | All figures (PDF, EPS, PNG, TIFF) and automated figure checks |
+| `preregistration/` | Pre-registered predictions |
+| `01_…py` – `09_…py` | Earlier exploratory version of the study (September 2026). Superseded; kept for the record. Their results are **not** those of the preprint. |
+
+## Reproducing the results
+
+Python ≥ 3.10 with NumPy, SciPy and Matplotlib (`pip install -r requirements.txt`). All scripts are CPU-only and seeded.
+
 ```bash
-pip install -r requirements.txt
+cd analysis
+python exp5_v1.py 12 10 0.42          # main table (Table 2, Fig. 2), p_del = 0.42
+python exp5_v1.py 12 10 0.29          # main table, p_del = 0.29
+python exp5_null_v2.py . 10 0.42 0.0  # permutation null (args: path, reps, p_del, TF)
+python exp6_v1.py run 4               # pre-registered sweeps -> exp6_raw.jsonl
+python exp6_v1.py analyze             # D1, K1/K2, N1–N6
+python analytic_checks_v1.py .        # matrix-level checks of P1–P4
+python cycle_count_v1.py 12 10        # sign-dynamics convergence (Section 2.4)
+python cycle_sens_v1.py 12 10         # readout sensitivity for cycles
+python long_horizon_v1.py sign        # longer horizons; modes: sign, hb, period, e, hbdrift
+python hb_stationarity_v1.py          # heat-bath relaxation up to 2000 updates
+python readout_time_v1.py 0.1         # readout-time scan (Fig. S6); repeat with 0.2
+python figures_v11.py . ../figures    # Figs. 1–5, S1–S5
+python figS6_readout_v1.py . ../figures
 ```
-Running the analyses
-From the repository root:
-```bash
-python 01_main_experiment.py
-python 02_compensation_sweep.py
-python 03_audit.py
-python 04_n_sweep.py
-python 05_severity_sweep.py
-python 06_compensation_exhaustion.py
-python 07_independent_network_replicates.py
-python 08_homogeneous_network_control.py
-python 09_heterogeneity_decomposition.py
-```
-The scripts write their reported results to standard output. Scripts 07–09 also save result summaries in the `results/` directory where configured by the individual scripts.
-Google Colab
-Google Colab is a hosted Jupyter environment. The repository scripts are ordinary Python programs, so they can be run without modifying the scientific code.
-For example:
-```python
-!python 07_independent_network_replicates.py
-!python 08_homogeneous_network_control.py
-!python 09_heterogeneity_decomposition.py
-```
-The current Colab runtime used for verification had Python 3.13. The Colab runtime normally provides NumPy and SciPy, but installed package versions can change as runtime images are updated. For exact reproduction of a published result, record the Python, NumPy, and SciPy versions used for the final run.
-Reproducibility notes
-Random seeds are explicitly set in the scripts. The main experiment uses one fixed network/pattern realization (`seed = 42`) and multiple noisy-cue realizations. Script 07 extends this by using independent network/pattern seeds as the inference units.
-For the permutation comparisons, the same noisy cues are reused across the six degradation orders within a given replicate/seed so that cue noise is held constant across conditions.
-Scripts 07–09 provide additional robustness and mechanistic analyses beyond the primary experiment:
-Script 07 tests whether the order effect persists across independent network/pattern realizations.
-Script 08 tests whether the systematic order effect is reduced when imposed regional heterogeneity is removed.
-Script 09 separates region-size heterogeneity from connectivity heterogeneity and tests their interaction.
-All analysis scripts are deterministic given their specified random seeds and parameter settings.
-Interpretation
-The repository is designed to support the following distinction:
-Synaptic/weight degradation, regional damage, compensation, and associative-memory impairment are established components of prior computational literature.
-The specific experimental question here is whether temporal ordering of regional degradation changes retrieval under matched nominal cumulative damage.
-The no-compensation control provides an order-independent null condition.
-The independent-network analysis tests whether the observed order effect is restricted to one network realization.
-The homogeneous-network control tests whether the effect is reduced when the imposed regional heterogeneity is removed.
-The heterogeneity decomposition separates region-size and connectivity heterogeneity, showing that connectivity heterogeneity is the primary structural contributor to order dependence in the tested model, while region-size heterogeneity amplifies the effect through a significant interaction.
-The model should not be interpreted as a quantitative reconstruction of Alzheimer's disease anatomy or clinical progression.
-Citation
-A final citation entry should be added here once the manuscript, author list, DOI, and repository DOI/version are finalized.
-License
-This repository is licensed under the MIT License. See `LICENSE` for details.
+
+Each script writes a `*_raw.txt` (or `.jsonl` / `.npz`) file next to it; the committed copies are the outputs reported in the paper.
+
+## Use of generative AI
+
+See the corresponding statement in the manuscript.
+
+## License
+
+MIT, see `LICENSE`.

@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this software or computational study, please cite it as follows."
 
-title: "Degradation-Order Memory Network"
+title: "Degradation-order memory network"
 
-abstract: "Simulation code for the computational study of degradation-order effects on associative memory in a heterogeneous Hopfield-type network."
+abstract: "Code, raw outputs and pre-registration for a study of which compensation rules leave a trace of the order of regional damage in a three-region Hopfield memory network."
 
 authors:
   - family-names: "Dinçkurt"

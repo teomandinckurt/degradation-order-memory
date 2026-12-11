@@ -72,7 +72,7 @@ Matrisler özdeş olduğu için, her dinamikte Δ = 0 tam olarak sağlanıyor. H
 | B, ᾱ = 0.70; ε = 0, .05, …, .30 | 0, .004, .009, .014, .024, .036, .041 | 0, .002, .006, .013, .020, .029, .037 | 0, .004, .008, .013, .019, .025, .030 |
 
 - Toplam telafi sabit tutulduğunda (ortalama α değişmiyor), iz yalnız evreler arası farkla büyüyor. Her ailede ve her dinamikte ilişki tam monoton.
-- Bu, Maia'nın "telafi şiddeti" sorusuna verilecek en doğrudan cevap. Hasarlı kuralda izi belirleyen telafinin **miktarı** değil, evreden evreye **değişimi**. Miktar etkisini sabit α satırları gösteriyor: orada iz her α'da tam sıfır (D1a).
+- Bu, "telafi şiddeti" sorusuna verilecek en doğrudan cevap. Hasarlı kuralda izi belirleyen telafinin **miktarı** değil, evreden evreye **değişimi**. Miktar etkisini sabit α satırları gösteriyor: orada iz her α'da tam sıfır (D1a).
 
 ### N2: F3a, seçici kural (e, net iz)
 
@@ -209,7 +209,7 @@ N4'ün kendisi de sınırda geçti. Dokuz kombinasyonun üçü tavan kuralıyla 
 
 ## 6. Makaleye etkisi
 
-1. **Maia'nın sorusunun cevabı figürle desteklendi** (F3a + F3b):
+1. **Telafi şiddeti sorusunun cevabı figürle desteklendi** (F3a + F3b):
    - hasarlı kuralda miktar etkisi sıfır;
    - iz, değişimle monoton büyüyor;
    - seçici kuralda iz miktarla büyüyor.
