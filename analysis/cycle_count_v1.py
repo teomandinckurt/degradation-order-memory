@@ -1,5 +1,5 @@
 """
-cycle_count_v1.py — Senkron sign dinamiğinde yakınsama sayımı (hakem/denetçi talebi, v25).
+cycle_count_v1.py — Senkron sign dinamiğinde yakınsama sayımı.
 Her ipucu (sütun) için 50 senkron güncelleme sonunda: sabit nokta / 2'li döngü / diğer.
 Ana koşu ile aynı ağlar, maskeler, ipuçları ve operatörler (exp5_v1.py, exp2_v1.order_W).
 50 güncelleme her zaman koşulur: sabit noktadaki sütunlar sabit kalır, diğerleri ana kodda da

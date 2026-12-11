@@ -1,11 +1,11 @@
 """
-long_horizon_v1.py — Uzun ufuk kontrolü (v27; hakem 2. tur, denetçi triyaj v2).
+long_horizon_v1.py — Uzun ufuk kontrolü.
 Homojen, p_del=0.42, 12 ağ × 10 tekrar, ana koşuyla aynı ağlar/maskeler/ipuçları/tohumlar.
 Kipler:
   sign   : 4 hücre (hasarlı-azalan, α(d), kümülatif hedef, seçici α=1), sign dinamiği.
            50 ve 200 senkron güncellemede ham Δ ve net iz (aynı permütasyonlar, 500/ağ),
            ağ başına Δ200−Δ50 (ort ± %95 GA). 50. ve 200. adımda ipucu sınıfları (sabit/2'li döngü/diğer)
-           ve sınıf başına ortalama overlap (denetçi önerisi: döngüdekiler örüntüye ne kadar yakın?).
+           ve sınıf başına ortalama overlap.
   hb     : hasarlı-azalan, ısı banyosu TF=0.1, 50 ve 200 güncelleme (aynı RNG dizisi; 50. adım ana kodla aynı).
   period : hasarlı-azalan, sign, 500 güncelleme, tekrar 0, 12 ağ × 6 sıra × 60 ipucu; periyot ≤ 10.
   e      : her atamanın gerçek etkin telafisi e (12 ağ × 10 tekrar ortalaması), hasarlı kural.

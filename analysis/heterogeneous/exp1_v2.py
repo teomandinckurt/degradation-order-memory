@@ -1,5 +1,5 @@
 """
-exp1_v2.py — İlk deneyin kontrolleri (exp1_v1'in çekirdeği + denetçi notları)
+exp1_v2.py — İlk deneyin kontrolleri (exp1_v1'in çekirdeği)
 =============================================================================
 Çekirdek exp1_v1 ile aynı. Ayarlanabilir: bölge boyutları, bağlantı ölçeklemesi (cs) heterojen/homojen,
 zayıflatma (WEAK), silme oranı (P_DEL), eşitlik kuralı (TIE: 'plus1' | 'keep'),
