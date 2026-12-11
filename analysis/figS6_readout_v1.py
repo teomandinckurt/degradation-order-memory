@@ -36,14 +36,15 @@ for ax, (key, title, ylab), lab in zip(axs, panels, 'abc'):
     for tf, d in D.items():
         ts = d['TS']; y = d[key]
         ax.errorbar(ts, y.mean(1), yerr=ci(y), color=DCOL[tf], marker='o', ms=3, lw=1.0, capsize=2, elinewidth=0.6,
-                    label=f'heat-bath, TF = {tf}')
+                    label=f'TF = {tf}')
     ax.axvline(50, color='#555555', ls='--', lw=0.6)
     ax.axhline(0, color='#999999', lw=0.5)
     ax.set_xscale('log'); ax.set_xticks([20, 50, 100, 200, 500]); ax.set_xticklabels(['20', '50', '100', '200', '500'])
     ax.minorticks_off(); ax.set_xlabel('Readout time (updates)'); ax.set_ylabel(ylab); ax.set_title(title)
     ax.set_title(lab, loc='left', fontsize=10, fontweight='bold')
     ax.set_ylim(bottom=min(0, ax.get_ylim()[0]))
-axs[0].legend(loc='upper right')
+axs[0].set_ylim(top=0.028)
+axs[0].legend(loc='upper right', title='heat-bath', title_fontsize=8, handlelength=1.5)
 os.makedirs(OUT, exist_ok=True)
 for ext, kw in (('pdf', {}), ('eps', {}), ('png', dict(dpi=300)), ('tiff', dict(dpi=600, pil_kwargs={'compression': 'tiff_lzw'}))):
     fig.savefig(os.path.join(OUT, f'FigS6_readout_time.{ext}'), **kw)
