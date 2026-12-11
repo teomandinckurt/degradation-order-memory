@@ -1,0 +1,14 @@
+# cycle_count_v1 — homojen, p_del=0.42, sign dinamiği; 12 ağ × 10 tekrar × K=60 ipucu
+
+| hücre | ipucu sayısı | sabit nokta | 2'li döngü | diğer | döngüde |m50−m49| ort |
+|---|---|---|---|---|---|
+| undamaged | 7200 | 95.2917% | 4.7083% | 0.0000% | — |
+| no compensation | 43200 | 45.3611% | 29.6250% | 25.0139% | 0.0047 |
+| damaged, constant alpha=1 | 43200 | 44.6806% | 30.0972% | 25.2222% | 0.0047 |
+| damaged, decreasing | 43200 | 44.2199% | 29.7384% | 26.0417% | 0.0049 |
+| damaged, alpha(d) | 43200 | 41.7778% | 30.9005% | 27.3218% | 0.0052 |
+| cumulative target | 43200 | 41.8634% | 30.7245% | 27.4120% | 0.0051 |
+| uniform, decreasing | 43200 | 45.3611% | 29.6250% | 25.0139% | 0.0047 |
+| selective, alpha=1 | 43200 | 42.2685% | 32.9699% | 24.7616% | 0.0059 |
+
+Toplam (hasarlı hücreler): 302400 ipucu; sabit nokta 43.6475%, 2'li döngü 30.5258%, diğer 25.8267%

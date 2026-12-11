@@ -1,0 +1,11 @@
+# cycle_sens_v1 — homojen, p_del=0.42, sign; 12 ağ × 10 tekrar; ham Δ (ağ başına sıralar arası maks−min)
+
+| hücre | Δ (50. adım, ana) | Δ (49–50 ort.) | Δ (51. adım) | ovl (50) | ovl (49–50 ort.) |
+|---|---|---|---|---|---|
+| damaged, decreasing | 0.0315 ± 0.0098 | 0.0315 ± 0.0099 | 0.0317 ± 0.0100 | 0.6046 | 0.6051 |
+| damaged, alpha(d) | 0.0692 ± 0.0191 | 0.0692 ± 0.0191 | 0.0691 ± 0.0192 | 0.5474 | 0.5478 |
+| cumulative target | 0.0485 ± 0.0155 | 0.0485 ± 0.0155 | 0.0485 ± 0.0155 | 0.5429 | 0.5434 |
+| selective, alpha=1 | 0.2612 ± 0.0218 | 0.2614 ± 0.0217 | 0.2609 ± 0.0218 | 0.4526 | 0.4530 |
+| damaged, constant alpha=1 | 0.0000 ± 0.0000 | 0.0000 ± 0.0000 | 0.0000 ± 0.0000 | 0.6203 | 0.6208 |
+
+200 güncellemede periyot dağılımı (ilk ağ, azalan takvim, 6 sıra × 60 ipucu): {1: 232, 2: 121, 3: 2, 6: 2, None: 3}
